@@ -587,6 +587,8 @@
     // El tema pisa tamaños de imagen y márgenes: blindamos lo esencial
     '[data-bs-rv] .bsr-card img.bsr-img{height:170px!important;max-height:170px!important;width:100%!important;object-fit:cover!important}' +
     '[data-bs-rv] p{margin-top:0}' +
+    // En tarjetas flex la estrella se estiraba a todo el ancho y el % parcial no se veía (3★ salía como 5★)
+    '[data-bs-rv] .bsr-stars{align-self:flex-start!important;width:max-content!important}' +
     '@media(min-width:900px){.bsr-card{flex-basis:calc(33.333% - 8px);max-width:none}}';
 
   function css() {
