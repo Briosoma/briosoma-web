@@ -422,7 +422,7 @@
         ['/productos/briosoma-focus-suplemento-concentracion/', 'FOCUS'],
         ['/productos/briosoma-noctis/', 'NOCTIS'],
         ['/productos/protocolo-circadiano/', 'Protocolo Circadiano'],
-        ['/', 'Autochequeos'], ['/blog/', 'La ciencia']];
+        ['/#autochequeo', 'Autochequeos'], ['/blog/', 'La ciencia']];
       var nav = document.createElement('nav'); nav.className = 'bs-nav';
       nav.setAttribute('style', 'display:flex;gap:32px;font-size:16px;font-weight:500');
       items.forEach(function (it) {
@@ -463,6 +463,7 @@
   })();
 
   BS.afterRender = function (el) {
+    try { if (!BS.__hashDone && location.hash.length > 1) { var ht = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (ht && el.contains(ht)) { BS.__hashDone = true; setTimeout(function () { ht.scrollIntoView(); }, 300); } } } catch (e) {}
     try { BS.decorateHeader(el); } catch (e) {}
     try { BS.__wideHeroRun && BS.__wideHeroRun(); } catch (e) {}
     if (window.BSResenas && BSResenas.init) BSResenas.init(el);
