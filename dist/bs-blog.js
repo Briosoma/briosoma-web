@@ -1,0 +1,591 @@
+/*! BríoSoma web · blog */
+(function(){var s=document.createElement("style");s.id="bs-base-css";s.textContent="/* Br\u00edoSoma \u00b7 base para las p\u00e1ginas propias dentro de Ipanema */\nhtml.bs-custom body{background:#FFFFFF}\nhtml.bs-custom .js-header,html.bs-custom #ns-section-footer,html.bs-custom .btn-whatsapp,html.bs-custom .js-nubesdk-slot[data-slot=\"after_header\"]{display:none!important}\nhtml.bs-custom #MainContent{padding:0!important;margin:0!important;max-width:none!important}\nhtml.bs-custom #MainContent > section.section-custom-container,html.bs-custom #MainContent .section-custom-container{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}\n#bs-root{width:100%;font-family:Montserrat,Arial,sans-serif;color:#36454F;-webkit-text-size-adjust:100%}\n#bs-root *{box-sizing:border-box}\n#bs-root a{color:#17382C}\n#bs-root img,#bs-root video{max-width:100%}\n#bs-root button{font-family:Montserrat,Arial,sans-serif}\n#bs-root h1,#bs-root h2,#bs-root h3{letter-spacing:normal;text-transform:none}\n#bs-root details>summary{list-style:none}\n#bs-root details>summary::-webkit-details-marker{display:none}\n.bs-hidden-form{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}\n/* Ficha: el formulario nativo queda en la p\u00e1gina (para el carrito y la medici\u00f3n) pero no se ve */\nhtml.bs-custom:not(.bs-product) #MainContent>section:not(#ns-section-bs){display:none!important}\nhtml.bs-product #MainContent>section:not(#ns-section-bs){position:absolute!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important}\n/* P\u00e1ginas sin versi\u00f3n de compu: columna centrada y prolija */\n@media (min-width:900px){\n  #bs-root.bs-frame{background:#F8F7DE;padding:0 0 0}\n  #bs-root.bs-frame>.bs-page{max-width:560px!important;margin:0 auto!important;box-shadow:0 0 0 1px #E6E4CF}\n}\n/* Fichas sin dise\u00f1o de compu (NOCTIS, Protocolo): mismo contenido, armado en dos columnas como FOCUS */\n@media (min-width:900px){\n  #bs-root.bs-wide>.bs-page{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:56px;max-width:1240px!important;margin:0 auto!important;padding:0 48px;align-items:start}\n  #bs-root.bs-wide>.bs-page>*{grid-column:1/-1;min-width:0}\n  #bs-root.bs-wide>.bs-page>header{margin:0 -48px;padding-left:48px!important;padding-right:48px!important}\n  #bs-root.bs-wide>.bs-page>section:nth-child(2){grid-column:1;grid-row:2/span 3;position:sticky;top:16px;padding-top:24px!important}\n  #bs-root.bs-wide>.bs-page>section:nth-child(2)>div:first-child{height:620px!important;border-radius:24px;overflow:hidden}\n  #bs-root.bs-wide>.bs-page>section:nth-child(2)>div:nth-child(2){padding-left:0!important;padding-right:0!important}\n  #bs-root.bs-wide>.bs-page>section:nth-child(2)>div:nth-child(2)>*{height:110px!important}\n  #bs-root.bs-wide>.bs-page>section:nth-child(3),#bs-root.bs-wide>.bs-page>section:nth-child(4),#bs-root.bs-wide>.bs-page>section:nth-child(5){grid-column:2;margin-left:0!important;margin-right:0!important}\n  #bs-root.bs-wide>.bs-page>section:nth-child(3){padding-top:32px!important}\n  #bs-root.bs-wide>.bs-page>section:nth-child(3) h1{font-size:40px!important;line-height:1.15!important}\n  #bs-root.bs-wide>.bs-page>section:nth-child(n+6){padding-left:0!important;padding-right:0!important;margin-top:24px}\n  #bs-root.bs-wide>.bs-page>section h2{font-size:30px!important}\n  #bs-root.bs-wide>.bs-page>footer{margin:40px -48px 0;padding-left:48px!important;padding-right:48px!important}\n  #bs-root.bs-wide>.bs-page>[aria-label=\"Barra flotante de compra\"]{max-width:620px;justify-self:center;width:100%}\n  #bs-root.bs-wide section[aria-label=\"Qu\u00e9 tiene\"]:has(>video){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:12px;align-items:start}\n  #bs-root.bs-wide section[aria-label=\"Qu\u00e9 tiene\"]:has(>video)>h2,#bs-root.bs-wide section[aria-label=\"Qu\u00e9 tiene\"]:has(>video)>p{grid-column:1/-1}\n  #bs-root.bs-wide section[aria-label=\"Qu\u00e9 tiene\"]:has(>video)>video{grid-column:1;grid-row:3/span 6;position:sticky;top:16px}\n  #bs-root.bs-wide section[aria-label=\"Qu\u00e9 tiene\"]:has(>video)>video{max-height:640px;object-fit:cover;border-radius:20px}\n  #bs-root.bs-wide section[aria-label=\"Qu\u00e9 tiene\"]:has(>video)>div{grid-column:2}\n  #bs-root.bs-wide section[aria-label=\"Qu\u00e9 esperar\"] img,#bs-root.bs-wide section[aria-label=\"Qu\u00e9 esperar\"] video{max-height:420px}\n  #bs-root.bs-wide>.bs-page>footer input,#bs-root.bs-wide>.bs-page>footer form,#bs-root.bs-wide>.bs-page>footer button,#bs-root.bs-wide>.bs-page>footer a[href=\"#\"]{max-width:520px}\n}\n";document.head.appendChild(s);var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap";document.head.appendChild(l);})();
+/* BríoSoma web · runtime mínimo para las páginas del diseño (plantillas con {{ }}, sc-for, sc-if).
+   Renderiza una plantilla + una clase de lógica (state, setState, renderVals) y actualiza el DOM sin
+   recrear lo que no cambió (así los videos no se reinician). Sin dependencias. */
+(function () {
+  'use strict';
+  if (window.BS && window.BS.version) return;
+  var BS = window.BS = window.BS || {};
+  BS.version = '1';
+  BS.pages = BS.pages || {};
+  var SVG = 'http://www.w3.org/2000/svg';
+
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (p) {
+    var n = typeof p === 'function' ? p(this.state) : p;
+    for (var k in n) this.state[k] = n[k];
+    if (this.__render) this.__render();
+  };
+  DCLogic.prototype.renderVals = function () { return {}; };
+  window.DCLogic = DCLogic;
+
+  var RE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function get(scope, expr) {
+    expr = expr.trim();
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    var parts = expr.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    var only = str.match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/);
+    if (only) return get(scope, only[1]);
+    return str.replace(RE, function (_, e) { var v = get(scope, e); return v == null ? '' : String(v); });
+  }
+  function child(scope, name, val, i) { var s = Object.create(scope); s[name] = val; s.$index = i; return s; }
+
+  /* Devuelve una lista de "vnodes" planos: {t:'#text', v} o {t:tag, ns, a:{}, on:{}, c:[]} */
+  function build(node, scope, inSvg) {
+    var out = [];
+    if (node.nodeType === 3) { out.push({ t: '#text', v: node.nodeValue.indexOf('{{') < 0 ? node.nodeValue : String(interp(node.nodeValue, scope) == null ? '' : interp(node.nodeValue, scope)) }); return out; }
+    if (node.nodeType !== 1) return out;
+    var tag = node.tagName.toLowerCase();
+    var kids = node.content ? node.content.childNodes : node.childNodes;
+    if (tag === 'sc-for') {
+      var list = interp(node.getAttribute('list') || '', scope) || [];
+      var as = node.getAttribute('as') || 'item';
+      for (var i = 0; i < list.length; i++) {
+        var s = child(scope, as, list[i], i);
+        for (var j = 0; j < kids.length; j++) out = out.concat(build(kids[j], s, inSvg));
+      }
+      return out;
+    }
+    if (tag === 'sc-if') {
+      if (interp(node.getAttribute('value') || '', scope)) for (var k = 0; k < kids.length; k++) out = out.concat(build(kids[k], scope, inSvg));
+      return out;
+    }
+    var svg = inSvg || tag === 'svg';
+    var v = { t: tag, ns: svg ? SVG : null, a: {}, on: {}, c: [] };
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, val = at.value;
+      if (/^hint-/.test(name)) continue;
+      if (/^on[a-z]+$/.test(name) && val.indexOf('{{') >= 0) { v.on[name.slice(2)] = interp(val, scope); continue; }
+      var r = val.indexOf('{{') >= 0 ? interp(val, scope) : val;
+      if (r === false || r == null) continue;
+      if (r === true) r = '';
+      v.a[name] = String(r);
+    }
+    for (var m = 0; m < kids.length; m++) v.c = v.c.concat(build(kids[m], scope, svg));
+    out.push(v);
+    return out;
+  }
+
+  function create(v) {
+    if (v.t === '#text') return document.createTextNode(v.v);
+    var el = v.ns ? document.createElementNS(v.ns, v.t) : document.createElement(v.t);
+    patchAttrs(el, v);
+    for (var i = 0; i < v.c.length; i++) el.appendChild(create(v.c[i]));
+    if ('data-bs-keep' in v.a) el.__bsKept = true;
+    return el;
+  }
+  function patchAttrs(el, v) {
+    var prev = el.__bsA || {};
+    for (var k in prev) if (!(k in v.a)) el.removeAttribute(k);
+    for (var n in v.a) {
+      if (prev[n] !== v.a[n] || el.getAttribute(n) !== v.a[n]) {
+        try { el.setAttribute(n, v.a[n]); } catch (e) {}
+      }
+    }
+    el.__bsA = v.a;
+    el.__bsOn = el.__bsOn || {};
+    for (var ev in v.on) {
+      if (!(ev in el.__bsOn)) {
+        (function (evName) {
+          el.addEventListener(evName, function (e) {
+            var fn = el.__bsOn[evName];
+            if (typeof fn === 'function') {
+              if (evName === 'click' && el.tagName === 'A' && (el.getAttribute('href') || '#') === '#') e.preventDefault();
+              fn(e);
+            }
+          });
+        })(ev);
+      }
+      el.__bsOn[ev] = v.on[ev];
+    }
+    for (var old in el.__bsOn) if (!(old in v.on)) el.__bsOn[old] = null;
+  }
+  function same(el, v) {
+    if (v.t === '#text') return el.nodeType === 3;
+    return el.nodeType === 1 && el.tagName.toLowerCase() === v.t && (v.t !== 'video' || el.getAttribute('src') === v.a.src);
+  }
+  function morph(parent, vs) {
+    var cur = parent.firstChild, i = 0;
+    for (; i < vs.length; i++) {
+      var v = vs[i];
+      if (!cur) { parent.appendChild(create(v)); continue; }
+      if (!same(cur, v)) { var n = create(v); parent.replaceChild(n, cur); cur = n.nextSibling; continue; }
+      if (v.t === '#text') { if (cur.nodeValue !== v.v) cur.nodeValue = v.v; }
+      else { patchAttrs(cur, v); if (!('data-bs-keep' in v.a) || !cur.__bsKept) { morph(cur, v.c); if ('data-bs-keep' in v.a) cur.__bsKept = true; } }
+      cur = cur.nextSibling;
+    }
+    while (cur) { var nx = cur.nextSibling; parent.removeChild(cur); cur = nx; }
+  }
+
+  BS.register = function (name, def) { BS.pages[name] = def; };
+  BS.mount = function (el, name, props) {
+    var def = BS.pages[name];
+    if (!def || !el) return null;
+    var tpl = document.createElement('template');
+    tpl.innerHTML = def.tpl;
+    var Logic = def.logic(DCLogic, BS);
+    var inst = new Logic(props || {});
+    var scheduled = false;
+    inst.__render = function () {
+      if (scheduled) return;
+      scheduled = true;
+      (window.requestAnimationFrame || setTimeout)(function () { scheduled = false; draw(); });
+    };
+    function draw() {
+      var vals = inst.renderVals ? inst.renderVals() : {};
+      var scope = Object.create(vals);
+      var vs = [];
+      var ch = tpl.content.childNodes;
+      for (var i = 0; i < ch.length; i++) vs = vs.concat(build(ch[i], scope, false));
+      morph(el, vs);
+      if (BS.afterRender) BS.afterRender(el);
+    }
+    draw();
+    if (inst.componentDidMount) { try { inst.componentDidMount(); } catch (e) { if (window.console) console.error('[BríoSoma]', e); } }
+    el.__bsInst = inst;
+    return inst;
+  };
+})();
+
+/* BríoSoma web · datos de la tienda, carrito, medición y elección de página. */
+(function () {
+  'use strict';
+  var BS = window.BS;
+  var WA = '5493454117628';
+  BS.WA = WA;
+  BS.IDS = {
+    focus: { product: 291991043, variant: 1306214174, url: '/productos/briosoma-focus-suplemento-concentracion/', name: 'FOCUS' },
+    noctis: { product: 337833430, variant: 1501657527, url: '/productos/briosoma-noctis/', name: 'NOCTIS' },
+    proto: { product: 344503668, variant: 1525747298, url: '/productos/protocolo-circadiano/', name: 'Protocolo Circadiano' }
+  };
+  /* Precio por frasco (o por pack del Protocolo) si no se puede leer el de la tienda */
+  BS.PRICE = { focus: 45000, noctis: 45000, proto: 81000 };
+  BS.OFF = { 1: 0, 2: 5, 3: 12 }; /* debe coincidir con "Descuentos por cantidad" de la tienda */
+
+  BS.LINKS = {
+    'Home.dc.html': '/', 'HomePC.dc.html': '/',
+    'Main.dc.html': BS.IDS.focus.url, 'MainPC.dc.html': BS.IDS.focus.url,
+    'NOCTIS.dc.html': BS.IDS.noctis.url, 'Protocolo.dc.html': BS.IDS.proto.url,
+    'Chequeo.dc.html': '/chequeo-descanso/', 'Energia.dc.html': '/chequeo-energia/', 'Ritmo.dc.html': '/chequeo-ritmo/',
+    'Ciencia.dc.html': '/blog/', 'Nota.dc.html': '/blog/'
+  };
+
+  function keyOfProduct(id) {
+    id = Number(id);
+    for (var k in BS.IDS) if (BS.IDS[k].product === id) return k;
+    return null;
+  }
+  BS.keyOfProduct = keyOfProduct;
+
+  BS.fmt = function (n) { return 'ARS ' + Math.round(n).toLocaleString('es-AR'); };
+
+  /* Precio actual de un frasco: lo toma de la ficha si estamos en ella */
+  BS.unitPrice = function (key) {
+    try {
+      if (window.LS && LS.product && keyOfProduct(LS.product.id) === key && LS.variants && LS.variants[0]) {
+        var v = LS.variants[0];
+        var p = v.promotional_price_number || v.price_number;
+        if (p) { BS.PRICE[key] = p; return p; }
+      }
+    } catch (e) {}
+    return BS.PRICE[key];
+  };
+  BS.planPrice = function (key, qty) {
+    var u = BS.unitPrice(key);
+    var total = u * qty * (1 - BS.OFF[qty] / 100);
+    return { total: total, perDay: total / (30 * qty) };
+  };
+
+  /* ---------- Carrito ---------- */
+  BS.cartCount = function () {
+    try {
+      var c = window.LS && LS.cart;
+      if (c && typeof c.items_count === 'number') return c.items_count;
+      var el = document.querySelector('.js-cart-widget-amount, .js-cart-items-count, [data-component="cart-amount"]');
+      if (el) return parseInt(el.textContent, 10) || 0;
+    } catch (e) {}
+    return 0;
+  };
+  BS.openCart = function () {
+    var b = document.querySelector('button[data-target="#modal-cart"], [data-toggle="#modal-cart"]');
+    if (b) { b.click(); return; }
+    location.href = '/comprar/';
+  };
+  function nativeForm() {
+    return document.querySelector('.js-product-detail .js-product-form, #single-product .js-product-form, form.js-product-form.product-form');
+  }
+  /* Agrega key x qty. En la ficha del mismo producto usa el formulario nativo (dispara los eventos
+     de Meta/Google de Tiendanube). Si no, arma un formulario igual y lo envía. */
+  BS.add = function (key, qty, origen) {
+    qty = qty || 1;
+    var ids = BS.IDS[key];
+    if (!ids) return;
+    BS.track('select_pack', { item: key, qty: qty, origen: origen || '' });
+    var f = null;
+    if (window.LS && LS.product && keyOfProduct(LS.product.id) === key) f = nativeForm();
+    if (!f) {
+      f = document.getElementById('bs-form-' + key);
+      if (!f) {
+        f = document.createElement('form');
+        f.id = 'bs-form-' + key;
+        f.className = 'js-product-form bs-hidden-form';
+        f.method = 'post'; f.action = '/comprar/';
+        f.innerHTML = '<input type="hidden" name="add_to_cart" value="' + ids.product + '">' +
+          '<input type="hidden" name="variant_id" value="' + ids.variant + '">' +
+          '<input type="number" name="quantity" value="1" class="js-quantity-input">' +
+          '<input type="submit" class="js-addtocart js-prod-submit-form" value="Agregar">';
+        (document.querySelector('#bs-forms') || document.body).appendChild(f);
+      }
+    }
+    var q = f.querySelector('[name=quantity]');
+    if (q) { q.value = qty; try { q.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {} }
+    else { var h = document.createElement('input'); h.type = 'hidden'; h.name = 'quantity'; h.value = qty; f.appendChild(h); }
+    var s = f.querySelector('.js-addtocart, [type=submit]');
+    if (s) s.click(); else f.submit();
+    setTimeout(function () { BS.refresh(); }, 1500);
+  };
+
+  /* ---------- Suscripción (newsletter nativo de Tiendanube) ---------- */
+  BS.validEmail = function (m) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(m || '').trim()); };
+  BS.subscribe = function (email, origen) {
+    email = String(email || '').trim();
+    if (!BS.validEmail(email)) return Promise.resolve({ ok: false, error: 'email' });
+    var fd = new FormData();
+    fd.append('email', email);
+    fd.append('name', 'Suscriptor web');
+    fd.append('message', 'Alta desde ' + (origen || 'web'));
+    fd.append('type', 'newsletter');
+    fd.append('contact', 'Suscribirme');
+    fd.append('winnie-pooh', '');
+    BS.track('generate_lead', { origen: origen || '' });
+    return fetch(location.pathname, { method: 'POST', body: fd, credentials: 'same-origin' })
+      .then(function (r) { return { ok: r.ok }; })
+      .catch(function () { return { ok: false, error: 'red' }; });
+  };
+
+  /* ---------- Medición: un solo punto para GA4/Google Ads, Meta y Clarity ---------- */
+  var META = {
+    quiz_start: 'ChequeoInicio', quiz_complete: 'ChequeoCompleto', generate_lead: 'Lead',
+    sticky_add_to_cart: 'ClicBotonFlotante', contact: 'Contact'
+  };
+  BS.track = function (name, params) {
+    params = params || {};
+    try { if (window.gtag) gtag('event', name, params); } catch (e) {}
+    try {
+      if (window.fbq && META[name]) {
+        var safe = {}; /* nunca respuestas ni resultados de chequeos a Meta */
+        if (params.origen) safe.content_name = params.origen;
+        if (META[name] === 'Lead' || META[name] === 'Contact') fbq('track', META[name], safe);
+        else fbq('trackCustom', META[name], safe);
+      }
+    } catch (e) {}
+    try { if (window.clarity) clarity('event', name); } catch (e) {}
+    if (BS.debug && window.console) console.log('[BríoSoma] evento', name, params);
+  };
+
+  /* ---------- Clarity (proyecto usrlj50me7) ---------- */
+  BS.clarity = function () {
+    if (window.clarity || /[?&]sinclarity=1/.test(location.search)) return;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'usrlj50me7');
+  };
+
+  /* Agrega a la lógica de cada página lo que en el diseño era simulado */
+  BS.enhance = function (page, inst, v) {
+    var isProto = /Protocolo/.test(page);
+    var key = /Main/.test(page) ? 'focus' : /NOCTIS/.test(page) ? 'noctis' : isProto ? 'proto' : null;
+    var n = BS.cartCount();
+    v.cartCount = n; v.hasCart = n > 0;
+    v.openCart = function () { BS.openCart(); };
+    v.waHref = 'https://wa.me/' + WA;
+    if (key && v.plans) {
+      var qtyOf = { p1: 1, p2: 2, p3: 3 };
+      v.plans.forEach(function (p) {
+        var q = qtyOf[p.id]; if (!q) return;
+        var pr = BS.planPrice(key, q);
+        p.perDay = BS.fmt(pr.perDay);
+        p.total = BS.fmt(pr.total) + (BS.OFF[q] ? ' · ' + BS.OFF[q] + '% off' : '');
+      });
+      if (v.selPlan) {
+        var sq = qtyOf[inst.state.plan] || 3;
+        v.selPlan.perDay = BS.fmt(BS.planPrice(key, sq).perDay);
+      }
+      var plan = inst.state.plan || 'p3';
+      v.buy = function () { BS.add(key, qtyOf[plan] || 1, 'plan'); };
+      v.buySticky = function () { BS.track('sticky_add_to_cart', { item: key }); BS.add(key, qtyOf[plan] || 1, 'barra'); };
+    }
+    v.addFocus = function () { BS.add('focus', 1, 'cruzado'); };
+    v.addNoctis = function () { BS.add('noctis', 1, 'cruzado'); };
+    v.addProto = function () { BS.add('proto', 1, 'cruzado'); };
+    if (v.products && v.products.forEach) {
+      v.products.forEach(function (p) {
+        if (!BS.IDS[p.id]) return;
+        p.href = BS.IDS[p.id].url;
+        p.perDay = BS.fmt(BS.planPrice(p.id, 3).perDay);
+        var id = p.id;
+        p.add = function () { BS.add(id, 3, 'home'); inst.setState({ added: Object.assign({}, inst.state.added, (function () { var o = {}; o[id] = true; return o; })()) }); };
+      });
+    }
+    /* Chequeos: el mail se manda de verdad */
+    if (typeof v.send === 'function' && !v.__bsSend) {
+      var orig = v.send;
+      v.send = function (e) {
+        var root = (e && e.target && e.target.closest('div')) || document;
+        var inp = root.querySelector('input[type=email]') || document.querySelector('#bs-root input[type=email]');
+        var mail = inp ? inp.value : '';
+        if (!BS.validEmail(mail)) { if (inp) { inp.focus(); inp.style.outline = '3px solid #A86344'; inp.setAttribute('aria-invalid', 'true'); } return; }
+        BS.subscribe(mail, page.replace('.dc.html', '')).then(function () { orig(); });
+      };
+    }
+    if (typeof v.start === 'function' && !v.__bsStart) {
+      var st = v.start;
+      v.start = function () { BS.track('quiz_start', { origen: page.replace('.dc.html', '') }); st(); };
+    }
+    if (v.isResult && !inst.__bsDone) { inst.__bsDone = true; BS.track('quiz_complete', { origen: page.replace('.dc.html', '') }); }
+    if (!v.isResult) inst.__bsDone = false;
+    v.subscribe = function (e) {
+      var box = e && e.target && e.target.parentElement;
+      var inp = box && box.querySelector('input[type=email]');
+      var mail = inp ? inp.value : '';
+      if (!BS.validEmail(mail)) { if (inp) { inp.focus(); inp.style.outline = '3px solid #A86344'; } return; }
+      BS.subscribe(mail, 'pie ' + page.replace('.dc.html', '')).then(function () {
+        if (box) box.innerHTML = '<p style="margin:0;font-weight:600">¡Listo! Ya estás en la lista.</p>';
+      });
+    };
+    return v;
+  };
+
+  BS.refresh = function () {
+    var r = document.getElementById('bs-root');
+    if (r && r.__bsInst && r.__bsInst.__render) r.__bsInst.__render();
+  };
+
+  /* ---------- Qué página mostrar ---------- */
+  BS.route = function () {
+    var t = (window.LS && LS.template) || '';
+    var path = location.pathname.replace(/\/+$/, '/') || '/';
+    var pc = window.innerWidth >= 900;
+    var CHQ = { '/chequeo-descanso/': 'Chequeo', '/chequeo-energia/': 'Energia', '/chequeo-ritmo/': 'Ritmo' };
+    if (CHQ[path]) return { page: CHQ[path] + '.dc.html', frame: pc };
+    if (t === 'home' || path === '/') return { page: pc ? 'HomePC.dc.html' : 'Home.dc.html' };
+    if (t === 'product' && window.LS && LS.product) {
+      var k = keyOfProduct(LS.product.id);
+      if (k === 'focus') return { page: pc ? 'MainPC.dc.html' : 'Main.dc.html', product: true };
+      if (k === 'noctis') return { page: 'NOCTIS.dc.html', product: true, wide: pc };
+      if (k === 'proto') return { page: 'Protocolo.dc.html', product: true, wide: pc };
+    }
+    if (/\/blog\/posts\/cansado-sin-dormir-teanina-melisa/.test(path)) return { page: 'Nota.dc.html', frame: pc };
+    if (t === 'blog' || path === '/blog/') return { page: 'Ciencia.dc.html', frame: pc };
+    return null;
+  };
+
+  BS.start = function () {
+    if (BS.started) return;
+    var r = BS.route();
+    var host = document.getElementById('bs-root');
+    if (!r || !host || !BS.pages[r.page]) { document.documentElement.classList.add('bs-native'); return; }
+    BS.started = true;
+    document.documentElement.classList.add('bs-custom');
+    if (r.product) document.documentElement.classList.add('bs-product');
+    if (r.frame) host.classList.add('bs-frame');
+    if (r.wide) host.classList.add('bs-wide');
+    host.setAttribute('data-page', r.page);
+    BS.current = r.page;
+    BS.mount(host, r.page);
+    var wasPC = window.innerWidth >= 900;
+    window.addEventListener('resize', function () {
+      var isPC = window.innerWidth >= 900;
+      if (isPC !== wasPC) { wasPC = isPC; location.reload(); }
+    });
+  };
+
+  BS.afterRender = function (el) {
+    if (window.BSResenas && BSResenas.init) BSResenas.init(el);
+  };
+})();
+
+/*!
+ * BríoSoma · Reseñas (widget propio con los datos públicos de Revie)
+ * Uso en cualquier página de Tiendanube (tema, página propia, chequeo):
+ *   <div data-bs-resenas="carrusel"></div>                       → reseñas de toda la tienda
+ *   <div data-bs-resenas="carrusel" data-producto="337833430"></div> → solo de un producto
+ *   <span data-bs-resenas="estrellas" data-producto="291991043"></span> → "★★★★★ 4,7 · 31 reseñas"
+ *   <script src="briosoma-resenas.js" defer></script>
+ * Si Revie no responde, el bloque se oculta solo (no deja huecos ni errores).
+ * Sin popups: todo es contenido en línea.
+ */
+(function () {
+  var STORE = '6489242';
+  var BASE = 'https://briosoma-whatsapp.ceo-aa3.workers.dev/resenas/' + STORE;
+  var cache = {};
+
+  function get(url) {
+    if (!cache[url]) {
+      cache[url] = fetch(url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(JSON.parse);
+    }
+    return cache[url];
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // Nombre + inicial. Si el nombre es un email, solo la inicial.
+  function nombre(c) {
+    c = c || {};
+    var f = String(c.firstName || '').trim(), l = String(c.lastName || '').trim();
+    if (f.indexOf('@') >= 0 || /\d{3,}/.test(f)) f = f.charAt(0).toUpperCase() + '.';
+    f = f.split(/\s+/)[0];
+    f = f.charAt(0).toUpperCase() + f.slice(1).toLowerCase();
+    return (f + ' ' + (l ? l.charAt(0).toUpperCase() + '.' : '')).trim() || 'Cliente';
+  }
+
+  function foto(r) {
+    var i = (r.images || [])[0];
+    if (!i) return null;
+    if (typeof i === 'string') return i;
+    for (var k in i) if (typeof i[k] === 'string' && /^https?:/.test(i[k])) return i[k];
+    return null;
+  }
+
+  function linea(p) {
+    return /noctis/i.test(p) ? 'NOCTIS' : /protocolo/i.test(p) ? 'Protocolo' : 'FOCUS';
+  }
+
+  // Normaliza al formato corto {n,s,c,d,p,img}
+  function normalizar(list) {
+    return (list || []).map(function (r) {
+      if (r.n) return r;
+      return { n: nombre(r.customer), s: r.stars, c: String(r.comment || '').trim(),
+        d: String(r.createdAt || '').slice(0, 10), p: linea((r.product || {}).name), img: foto(r) };
+    });
+  }
+
+  function estrellas(v, size) {
+    var pct = Math.max(0, Math.min(100, (v / 5) * 100));
+    return '<span class="bsr-stars" style="font-size:' + (size || 16) + 'px" aria-label="' + v.toFixed(1) + ' de 5">' +
+      '<span class="bsr-stars-bg">★★★★★</span><span class="bsr-stars-fg" style="width:' + pct + '%">★★★★★</span></span>';
+  }
+
+  function num(v) { return v.toFixed(1).replace('.', ','); }
+
+  function fecha(d) {
+    var m = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    var p = String(d).split('-');
+    return p.length < 2 ? '' : m[+p[1] - 1] + ' ' + p[0];
+  }
+
+  function tarjeta(r, conProducto) {
+    return '<article class="bsr-card">' +
+      (r.img ? '<img class="bsr-img" src="' + esc(r.img) + '" alt="Foto de ' + esc(r.n) + '" loading="lazy">' : '') +
+      '<div class="bsr-body">' + estrellas(r.s, 14) +
+      '<p class="bsr-text">' + esc(r.c) + '</p>' +
+      '<p class="bsr-meta"><strong>' + esc(r.n) + '</strong> · Compra verificada' +
+      (conProducto ? ' · ' + esc(r.p) : '') + ' · ' + fecha(r.d) + '</p></div></article>';
+  }
+
+  function htmlEstrellas(prom, total) {
+    return estrellas(prom, 15) + ' <span class="bsr-inline">' + num(prom) + ' · <a href="#' + ((document.querySelector('[id^=resenas]') || {}).id || 'resenas') + '">' + total + ' reseñas</a></span>';
+  }
+
+  function htmlCarrusel(prom, total, lista, opts) {
+    opts = opts || {};
+    var conTexto = lista.filter(function (r) { return r.c; });
+    conTexto.sort(function (a, b) { return (b.img ? 1 : 0) - (a.img ? 1 : 0) || (b.d > a.d ? 1 : -1); });
+    conTexto = conTexto.slice(0, opts.max || 12);
+    return '<div class="bsr-head">' +
+      '<div><p class="bsr-score">' + num(prom) + '</p></div>' +
+      '<div>' + estrellas(prom, 18) + '<p class="bsr-count">' + total + ' reseñas de compradores, pedidas por WhatsApp después de cada envío</p></div></div>' +
+      '<div class="bsr-track" tabindex="0">' + conTexto.map(function (r) { return tarjeta(r, !opts.producto); }).join('') + '</div>';
+  }
+
+  var CSS = '' +
+    '[data-bs-resenas]{font-family:Montserrat,Arial,sans-serif;color:#36454F}' +
+    '.bsr-stars{position:relative;display:inline-block;line-height:1;letter-spacing:2px;vertical-align:middle}' +
+    '.bsr-stars-bg{color:#D8E0DA}.bsr-stars-fg{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#C8963E}' +
+    '.bsr-inline{font-size:14px;vertical-align:middle}.bsr-inline a{color:#17382C}' +
+    '.bsr-head{display:flex;align-items:center;gap:14px;margin:0 0 14px}' +
+    '.bsr-score{margin:0;font-family:Lora,Georgia,serif;font-size:44px;font-weight:600;color:#17382C;line-height:1}' +
+    '.bsr-count{margin:4px 0 0;font-size:13px;line-height:1.4}' +
+    '.bsr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;-webkit-overflow-scrolling:touch}' +
+    '.bsr-card{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:#FAF7F0;border:1px solid #E4E9E2;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}' +
+    '.bsr-img{width:100%;height:170px;object-fit:cover;display:block}' +
+    '.bsr-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px}' +
+    '.bsr-text{margin:0;font-size:15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}' +
+    '.bsr-meta{margin:auto 0 0;font-size:12px;color:#5B6B63}.bsr-meta strong{color:#17382C}' +
+    // El tema pisa tamaños de imagen y márgenes: blindamos lo esencial
+    '[data-bs-resenas] .bsr-card img.bsr-img{height:170px!important;max-height:170px!important;width:100%!important;object-fit:cover!important}' +
+    '[data-bs-resenas] p{margin-top:0}' +
+    '@media(min-width:900px){.bsr-card{flex-basis:calc(33.333% - 8px);max-width:none}}';
+
+  function css() {
+    if (document.getElementById('bsr-css')) return;
+    var s = document.createElement('style'); s.id = 'bsr-css'; s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  function montar(el) {
+    if (el.getAttribute('data-bsr-done')) return;
+    el.setAttribute('data-bsr-done', '1');
+    var modo = el.getAttribute('data-bs-resenas'), pid = el.getAttribute('data-producto');
+    var url = pid ? BASE + '-' + pid + '.txt' : BASE + '.txt';
+    var datos = window.BS_RESENAS_DATA ? Promise.resolve(window.BS_RESENAS_DATA(pid)) : get(url);
+    datos.then(function (d) {
+      if (!d || !d.reviewCount) throw new Error('sin datos');
+      var prom = +d.reviewAverageValue, total = +d.reviewCount, lista = normalizar(d.products);
+      el.innerHTML = modo === 'estrellas' ? htmlEstrellas(prom, total)
+        : htmlCarrusel(prom, total, lista, { producto: !!pid, max: +el.getAttribute('data-max') || 12 });
+      el.hidden = false;
+    }).catch(function () { if (!el.children.length) el.hidden = true; });
+  }
+
+  function init(root) {
+    css();
+    var els = (root && root.querySelectorAll ? root : document).querySelectorAll('[data-bs-resenas]');
+    for (var i = 0; i < els.length; i++) montar(els[i]);
+  }
+
+  window.BSResenas = { init: init, render: { estrellas: htmlEstrellas, carrusel: htmlCarrusel }, CSS: CSS };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); }); else init();
+})();
+
+BS.register("Ciencia.dc.html", { tpl: "<div class=\"bs-page bs-page-ciencia\" style=\"width: 100%; box-sizing: border-box; background: #FFFFFF; font-family: Montserrat, Arial, sans-serif; color: #36454F; font-size: 17px; line-height: 1.55\">\n\n<header style=\"display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #E6E4CF; background: #FFFFFF\">\n<a href=\"/\" style=\"font-family: Lora, Georgia, serif; font-size: 22px; font-weight: 600; color: #17382C; text-decoration: none\">BríoSoma</a>\n<div style=\"display: flex; gap: 8px\">\n<a href=\"https://wa.me/5493454117628\" aria-label=\"Escribinos por WhatsApp\" style=\"width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 22px; background: #F8F7DE; color: #17382C\">\n<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z\"></path></svg>\n</a>\n<a href=\"/comprar/\" aria-label=\"Carrito\" onClick=\"{{ openCart }}\" style=\"width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 22px; background: #F8F7DE; color: #17382C; position: relative\">\n<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h11l2-8H6.2\"></path><circle cx=\"9\" cy=\"20\" r=\"1.3\"></circle><circle cx=\"18\" cy=\"20\" r=\"1.3\"></circle></svg>\n<sc-if value=\"{{ hasCart }}\" hint-placeholder-val=\"{{ false }}\">\n<span style=\"position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #A86344; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center\">{{ cartCount }}</span>\n</sc-if>\n</a>\n</div>\n</header>\n\n<section aria-label=\"La ciencia\" style=\"padding: 28px 16px 8px; display: flex; flex-direction: column; gap: 10px; background: #F8F7DE\">\n<p style=\"margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A86344\">LA CIENCIA</p>\n<h1 style=\"margin: 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 31px; line-height: 1.15\">Lo que dice la investigación, en palabras simples</h1>\n<p style=\"margin: 0 0 14px\">Notas sobre descanso, energía y ritmo, con los estudios citados al final de cada una.</p>\n</section>\n\n<nav aria-label=\"Temas\" style=\"padding: 14px 16px; display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid #E6E4CF; position: sticky; top: 0; background: #FFFFFF; z-index: 2\">\n<sc-for list=\"{{ chips }}\" as=\"c\" hint-placeholder-count=\"5\"><button type=\"button\" onClick=\"{{ c.pick }}\" style=\"{{ c.style }}\">{{ c.label }}</button></sc-for>\n</nav>\n\n<section aria-label=\"Notas\" style=\"padding: 20px 16px; display: flex; flex-direction: column; gap: 22px\">\n<sc-if value=\"{{ showFeatured }}\" hint-placeholder-val=\"{{ true }}\">\n<a href=\"/blog/posts/cansado-sin-dormir-teanina-melisa-2195f7fe036b/\" data-cat=\"Descanso\" style=\"display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #36454F\"><div style=\"height: 200px; border-radius: 14px; background: #F8F7DE; display: flex; align-items: center; justify-content: center; overflow: hidden\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/816520fefd.png\" alt=\"\" style=\"height: 86%; width: auto; object-fit: contain; display: block\"></div><span style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #A86344\">DESCANSO · 9 MIN</span><span style=\"font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 22px; line-height: 1.25\">Cansado pero con la cabeza encendida: qué dice la ciencia sobre bajar la guardia antes de dormir</span><span style=\"font-size: 15px\">Por qué el cansancio y la alerta van por carriles separados, y qué muestran los estudios sobre L-teanina y melisa.</span></a>\n</sc-if>\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px\">\n<sc-for list=\"{{ list }}\" as=\"p\" hint-placeholder-count=\"6\"><a href=\"{{ p.href }}\" style=\"display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #36454F\"><div style=\"{{ p.coverStyle }}\"><sc-if value=\"{{ p.hasImg }}\"><img src=\"{{ p.img }}\" alt=\"\" style=\"height: 86%; width: auto; object-fit: contain; display: block\"></sc-if><sc-if value=\"{{ p.noImg }}\"><span style=\"{{ p.catStyle }}\">{{ p.cat }}</span></sc-if></div><span style=\"font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #A86344\">{{ p.meta }}</span><span style=\"font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 16px; line-height: 1.25\">{{ p.t }}</span></a></sc-for>\n</div>\n</section>\n\n<section aria-label=\"Por ingrediente\" style=\"padding: 24px 16px; background: #F8F7DE; display: flex; flex-direction: column; gap: 12px\">\n<h2 style=\"margin: 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 24px\">Cada ingrediente, explicado</h2>\n<p style=\"margin: 0; font-size: 15px\">Qué es, qué dicen los estudios y en qué producto está.</p>\n<div style=\"display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px\">\n<a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/focus-centella.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Centella asiática</span><span style=\"font-size: 11px; color: #5B6B63\">FOCUS</span></a><a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/focus-ginseng.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Ginseng</span><span style=\"font-size: 11px; color: #5B6B63\">FOCUS</span></a><a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/focus-ginkgo.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Ginkgo biloba</span><span style=\"font-size: 11px; color: #5B6B63\">FOCUS</span></a><a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/focus-melena-de-leon.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Melena de León</span><span style=\"font-size: 11px; color: #5B6B63\">FOCUS</span></a><a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/b2b23fc2a0.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Vitamina B12</span><span style=\"font-size: 11px; color: #5B6B63\">FOCUS</span></a><a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/17e3e65e5e.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Vitamina B6</span><span style=\"font-size: 11px; color: #5B6B63\">FOCUS · NOCTIS</span></a><a href=\"/blog/posts/magnesio-ebc3d25519dc/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/f2baa2f393.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Magnesio</span><span style=\"font-size: 11px; color: #5B6B63\">NOCTIS</span></a><a href=\"/productos/briosoma-noctis/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/ed4f347f65.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">L-triptófano</span><span style=\"font-size: 11px; color: #5B6B63\">NOCTIS</span></a><a href=\"/productos/briosoma-noctis/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/816520fefd.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">L-teanina</span><span style=\"font-size: 11px; color: #5B6B63\">NOCTIS</span></a><a href=\"/productos/briosoma-noctis/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/noctis-melisa.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Melisa</span><span style=\"font-size: 11px; color: #5B6B63\">NOCTIS</span></a><a href=\"/productos/briosoma-noctis/\" style=\"display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: #FFFFFF; text-decoration: none; text-align: center\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/33d5c8fc7c.png\" alt=\"\" style=\"width: 56px; height: 56px; object-fit: contain\"><span style=\"font-size: 13px; font-weight: 600; color: #17382C; line-height: 1.2\">Zinc</span><span style=\"font-size: 11px; color: #5B6B63\">NOCTIS</span></a>\n</div>\n</section>\n\n<section aria-label=\"Autochequeo\" style=\"padding: 24px 16px 28px; display: flex; flex-direction: column; gap: 10px\">\n<p style=\"margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A86344\">AUTOCHEQUEO GRATIS · 2 MINUTOS</p>\n<h2 style=\"margin: 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 24px\">¿Querés saber cómo está tu ritmo?</h2>\n<p style=\"margin: 0; font-size: 15px\">Respondé 8 preguntas y recibí hábitos para tu caso.</p>\n<a href=\"/chequeo-descanso/\" style=\"display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 18px; border-radius: 27px; background: #17382C; color: #FFFFFF; text-decoration: none; font-weight: 600\"><span>¿Cómo está tu descanso?</span><span aria-hidden=\"true\">→</span></a>\n<a href=\"/chequeo-energia/\" style=\"display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 18px; border-radius: 27px; border: 2px solid #17382C; color: #17382C; text-decoration: none; font-weight: 600\"><span>¿Cómo está tu energía mental?</span><span aria-hidden=\"true\">→</span></a>\n</section>\n\n<footer style=\"padding: 24px 16px 40px; background: #17382C; color: #F8F7DE; display: flex; flex-direction: column; gap: 10px\">\n<p style=\"margin: 0; font-family: Lora, Georgia, serif; font-size: 21px\">Un hábito por semana, en tu mail</p>\n<p style=\"margin: 0; font-size: 15px\">Te mandamos el autochequeo que elijas y, cada semana, un hábito simple para tu día y tu noche.</p>\n<label for=\"mail-h\" style=\"font-size: 14px\">Tu mail</label>\n<input id=\"mail-h\" type=\"email\" placeholder=\"nombre@mail.com\" style=\"height: 48px; border-radius: 10px; border: none; padding: 0 12px; font-size: 16px; font-family: Montserrat, Arial, sans-serif\">\n<a href=\"#\" onClick=\"{{ subscribe }}\" style=\"display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #A86344; color: #FFFFFF; font-weight: 600; text-decoration: none\">Quiero recibirlo</a>\n<div style=\"height: 1px; background: #37644D; margin: 14px 0 6px\"></div>\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 15px\">\n<a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"color: #F8F7DE\">FOCUS</a>\n<a href=\"/blog/\" style=\"color: #F8F7DE\">La ciencia</a>\n<a href=\"/productos/briosoma-noctis/\" style=\"color: #F8F7DE\">NOCTIS</a>\n<a href=\"/politica-de-devolucion/\" style=\"color: #F8F7DE\">Envíos y cambios</a>\n<a href=\"/productos/protocolo-circadiano/\" style=\"color: #F8F7DE\">Protocolo Circadiano</a>\n<a href=\"https://wa.me/5493454117628\" style=\"color: #F8F7DE\">Ayuda por WhatsApp</a>\n</div>\n<div style=\"grid-column: 1 / -1; margin-top: 18px; padding-top: 18px; border-top: 1px solid #37644D; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.5; color: #C9D6CC\">\n<div style=\"display: flex; flex-direction: column; gap: 8px\"><span style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F8F7DE\">MEDIOS DE PAGO</span><div style=\"display: flex; flex-wrap: wrap; gap: 6px\" aria-label=\"Medios de pago\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/b937c93e17.png\" alt=\"Mercado Pago\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/87b57bba3d.png\" alt=\"Visa\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/edc90be409.png\" alt=\"Mastercard\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/ca19bde2c0.png\" alt=\"American Express\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/80c0ff649b.png\" alt=\"Diners Club\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/af7006e633.png\" alt=\"Banelco\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/5828757099.png\" alt=\"Cabal\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/99f1091980.png\" alt=\"Link\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/b8960ea4d0.png\" alt=\"Naranja X\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/bc11b1d0be.png\" alt=\"Nativa\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/02419fec81.png\" alt=\"Cencosud\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/ecfe785188.png\" alt=\"Argencard\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/1aaf53f009.png\" alt=\"Cabal Débito\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/1279c76687.png\" alt=\"Provincia NET\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/a34223ab1a.png\" alt=\"Maestro\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/dc8fa6c066.png\" alt=\"Visa Débito\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/74dd55fb50.png\" alt=\"Pago Fácil\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/be977954be.png\" alt=\"Rapipago\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span></div><span style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F8F7DE\">ENVÍOS</span><div style=\"display: flex; flex-wrap: wrap; gap: 6px\" aria-label=\"Envíos\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/e890c634ca.png\" alt=\"Bluemail\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span></div></div>\n<div style=\"display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center\">\n<a href=\"/contacto/?order_cancellation_without_id=true\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid #F8F7DE; color: #F8F7DE; font-weight: 600; font-size: 14px; text-decoration: none\">Botón de arrepentimiento</a>\n<a href=\"/terminos-y-condiciones/\" style=\"color: #F8F7DE\">Términos y condiciones</a>\n<a href=\"/politica-de-privacidad/\" style=\"color: #F8F7DE\">Política de privacidad</a>\n<a href=\"/politica-de-devolucion/\" style=\"color: #F8F7DE\">Cambios y devoluciones</a>\n<a href=\"https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario\" style=\"color: #F8F7DE\">Defensa de las y los consumidores</a>\n</div>\n<div style=\"display: flex; gap: 14px; align-items: flex-start\">\n<a href=\"http://qr.afip.gob.ar/?qr=2ixuvOLV6cM0JWPS6Zj6Yw,,\" target=\"_F960AFIPInfo\" rel=\"noopener\" style=\"flex-shrink: 0; display: block; width: 64px; background: #FFFFFF; border-radius: 6px; overflow: hidden\"><img src=\"https://www.afip.gob.ar/images/f960/DATAWEB.jpg\" alt=\"Data Fiscal\" border=\"0\" style=\"width: 64px; height: auto; display: block\"></a>\n<p style=\"margin: 0\">BRIOSOMA S.R.L. · CUIT 30-71906101-6 · IVA Responsable Inscripto · Nicaragua 4817, Ciudad Autónoma de Buenos Aires · <a href=\"mailto:info@briosoma.com.ar\" style=\"color: #F8F7DE\">info@briosoma.com.ar</a> · Tel. y WhatsApp <a href=\"https://wa.me/5493454117628\" style=\"color: #F8F7DE\">3454 11-7628</a></p>\n</div>\n<p style=\"margin: 0\">Defensa de las y los consumidores: para reclamos ingresá <a href=\"https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario\" style=\"color: #F8F7DE\">aquí</a>. En la Ciudad de Buenos Aires, línea gratuita 147.</p>\n<p style=\"margin: 0\">© 2026 BríoSoma. Precios en pesos argentinos con IVA incluido.</p>\n</div>\n</footer>\n</div>", logic: function (DCLogic, BS) {
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'Todo' }; }
+  renderVals() {
+    const posts = [{"cat": "Energía y foco", "t": "Cansancio de fin de año: por qué noviembre pesa tanto y qué dice la ciencia sobre el Panax ginseng", "m": 10, "img": "https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/focus-ginseng.png", "href": "/blog/posts/cansancio-fin-de-ano-panax-ginseng-097a918b583c/"}, {"cat": "Descanso", "t": "Dormir con calor: qué le pasa a tu sueño cuando suben las temperaturas", "m": 9, "img": "https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/6911594e86.jpg", "href": "/blog/posts/dormir-con-calor-sueno-2407c3e072a9/"}, {"cat": "Energía y foco", "t": "Calor y cabeza: por qué la concentración se resiente antes de que aparezca la sed", "m": 9, "img": "https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/0210641c13.jpg", "href": "/blog/posts/hidratacion-concentracion-calor-sed-5666ed453899/"}, {"cat": "Ritmo", "t": "Tu día tiene un horario interno: cómo acompañar las 24 horas de tu sistema nervioso", "m": 9, "img": "https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/3f2dda3476.jpg", "href": "/blog/posts/ritmo-circadiano-24-horas-8fe872e75a60/"}, {"cat": "Energía y foco", "t": "Reserva cognitiva: por qué la cabeza se cuida cuando todavía responde bien", "m": 9, "img": "https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/focus-centella.png", "href": "/blog/posts/reserva-cognitiva-como-construirla-fe7588d98810/"}, {"cat": "Energía y foco", "t": "La multitarea no existe: lo que hacés se llama cambio de tarea (y cuesta caro)", "m": 7, "img": "https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/065c987677.jpg", "href": "/blog/posts/multitarea-mito-atencion-82bd338dfe59/"}, {"cat": "Ingredientes", "t": "Sinergia: qué significa de verdad cuando los ingredientes trabajan en equipo", "m": 9, "img": "https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/focus-ginkgo.png", "href": "/blog/posts/sinergia-ingredientes-formula-fa87b467a7a4/"}, {"cat": "Energía y foco", "t": "El segundo cerebro vive en tu intestino y le habla a tu cabeza todos los días", "m": 8, "img": "", "href": "/blog/posts/segundo-cerebro-sistema-nervioso-enterico-a34b49f2d5d5/"}, {"cat": "Ritmo", "t": "Estrés bueno, estrés malo: por qué la misma semana te puede construir o desarmar", "m": 10, "img": "", "href": "/blog/posts/estres-bueno-estres-malo-hormesis-recuperacion-d565a440a5aa/"}, {"cat": "Descanso", "t": "Primavera y sueño: el protocolo de 7 ajustes", "m": 10, "img": "", "href": "/blog/posts/dormir-con-mas-luz-protocolo-primavera-sueno-5468f5be6420/"}, {"cat": "Ingredientes", "t": "Magnesio: el cofactor que el organismo usa en todas partes (y por qué la forma importa)", "m": 8, "img": "", "href": "/blog/posts/magnesio-ebc3d25519dc/"}, {"cat": "Ritmo", "t": "Por qué la primavera te cambia el ánimo (y por qué no es sugestión)", "m": 11, "img": "", "href": "/blog/posts/serotonina-luz-primavera-e2e3d26ce77d/"}, {"cat": "Ritmo", "t": "Cómo pensamos el ciclo de 24 horas", "m": 4, "img": "", "href": "/blog/posts/ciclo-24-horas-348dbdce0776/"}];
+    const CAT = {"Descanso": ["#1F3A2E", "#F8F7DE"], "Energía y foco": ["#E9E8F2", "#4A4772"], "Ritmo": ["#F3E6DC", "#A86344"], "Ingredientes": ["#E4ECE6", "#37644D"]};
+    const cats = ['Todo', 'Descanso', 'Energía y foco', 'Ritmo', 'Ingredientes'];
+    const cur = this.state.cat;
+    const chips = cats.map((c) => ({ label: c, pick: () => this.setState({ cat: c }), style: 'flex-shrink: 0; min-height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: Montserrat, Arial, sans-serif; ' + (cur === c ? 'background: #17382C; color: #FFFFFF; border: 1.5px solid #17382C;' : 'background: #FFFFFF; color: #17382C; border: 1.5px solid #C9D6CC;') }));
+    const list = posts.filter((p) => cur === 'Todo' || p.cat === cur).map((p) => ({ ...p, meta: p.cat.toUpperCase() + ' · ' + p.m + ' MIN', hasImg: !!p.img, noImg: !p.img, coverStyle: 'height: 120px; border-radius: 12px; display: flex; align-items: ' + (p.img ? 'center' : 'flex-end') + '; justify-content: ' + (p.img ? 'center' : 'flex-start') + '; padding: 12px; box-sizing: border-box; overflow: hidden; background: ' + (p.img ? '#F8F7DE' : CAT[p.cat][0]), catStyle: 'font-family: Lora, Georgia, serif; font-size: 17px; font-weight: 600; line-height: 1.1; color: ' + CAT[p.cat][1] }));
+    return { chips, list, showFeatured: cur === 'Todo' || cur === 'Descanso', hasCart: false, cartCount: 0 };
+  }
+}
+var __r = Component.prototype.renderVals;
+Component.prototype.renderVals = function () { return BS.enhance("Ciencia.dc.html", this, __r.call(this)); };
+return Component; } });
+BS.register("Nota.dc.html", { tpl: "<div class=\"bs-page bs-page-nota\" style=\"width: 100%; box-sizing: border-box; background: #FFFFFF; font-family: Montserrat, Arial, sans-serif; color: #36454F; font-size: 17px; line-height: 1.6\">\n\n<header style=\"display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #E6E4CF; background: #FFFFFF\">\n<a href=\"/\" style=\"font-family: Lora, Georgia, serif; font-size: 22px; font-weight: 600; color: #17382C; text-decoration: none\">BríoSoma</a>\n<div style=\"display: flex; gap: 8px\">\n<a href=\"https://wa.me/5493454117628\" aria-label=\"Escribinos por WhatsApp\" style=\"width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 22px; background: #F8F7DE; color: #17382C\">\n<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z\"></path></svg>\n</a>\n<a href=\"/comprar/\" aria-label=\"Carrito\" onClick=\"{{ openCart }}\" style=\"width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 22px; background: #F8F7DE; color: #17382C; position: relative\">\n<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h11l2-8H6.2\"></path><circle cx=\"9\" cy=\"20\" r=\"1.3\"></circle><circle cx=\"18\" cy=\"20\" r=\"1.3\"></circle></svg>\n<sc-if value=\"{{ hasCart }}\" hint-placeholder-val=\"{{ false }}\">\n<span style=\"position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #A86344; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center\">{{ cartCount }}</span>\n</sc-if>\n</a>\n</div>\n</header>\n\n<article style=\"display: flex; flex-direction: column\">\n<div style=\"padding: 18px 16px 0; display: flex; flex-direction: column; gap: 10px\">\n<p style=\"margin: 0; font-size: 13px\"><a href=\"/blog/\">La ciencia</a> › Descanso</p>\n<p style=\"margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A86344\">DESCANSO · 9 MIN DE LECTURA</p>\n<h1 style=\"margin: 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 29px; line-height: 1.18\">Cansado pero con la cabeza encendida: qué dice la ciencia sobre bajar la guardia antes de dormir</h1>\n<p style=\"margin: 0; font-size: 14px; color: #5B6B63\">Equipo BríoSoma · Actualizado en noviembre de 2026 · 14 estudios citados</p>\n</div>\n<div style=\"margin: 16px; height: 210px; border-radius: 16px; background: #F8F7DE; display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; overflow: hidden\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/816520fefd.png\" alt=\"Estructura química de la L-teanina\" style=\"height: 70%; width: auto\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/noctis-melisa.png\" alt=\"Dibujo de una rama de melisa\" style=\"height: 88%; width: auto\"></div>\n\n<div style=\"margin: 0 16px; padding: 16px 18px; border-radius: 14px; border-left: 4px solid #A86344; background: #FBF8EF; display: flex; flex-direction: column; gap: 6px\">\n<p style=\"margin: 0; font-weight: 700; color: #17382C; font-size: 15px\">En 30 segundos</p>\n<ul style=\"margin: 0; padding-left: 18px; font-size: 15px; display: flex; flex-direction: column; gap: 4px\"><li>El cansancio y la alerta van por carriles separados: podés estar agotado y con la guardia alta.</li><li>Mirar el reloj y repasar pendientes en la cama mantienen la alerta encendida.</li><li>L-teanina y melisa se estudian por su relación con la calma despierta.</li><li>Cinco hábitos de la última hora ayudan a que la guardia baje sola.</li></ul>\n</div>\n\n<nav aria-label=\"En esta nota\" style=\"margin: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid #E6E4CF; font-size: 15px; display: flex; flex-direction: column; gap: 6px\">\n<p style=\"margin: 0; font-weight: 700; color: #17382C\">En esta nota</p>\n<a href=\"#cuando-el-cansancio-y-la-alerta-conviven\">Cuando el cansancio y la alerta conviven</a><a href=\"#el-reloj-de-la-mesa-de-luz-y-la-lista-de-pendientes\">El reloj de la mesa de luz y la lista de pendientes</a><a href=\"#l-teanina-y-las-ondas-de-la-calma-despierta\">L-teanina y las ondas de la calma despierta</a><a href=\"#melisa-de-la-infusion-al-laboratorio\">Melisa, de la infusión al laboratorio</a><a href=\"#cinco-habitos-para-la-ultima-hora-del-dia\">Cinco hábitos para la última hora del día</a>\n</nav>\n\n<div style=\"padding: 0 16px; display: flex; flex-direction: column; gap: 14px\">\n<p style=\"margin: 0\">Son las doce y media, el cuerpo pide cama desde hace horas y, apenas apagás la luz, la cabeza arranca con la lista de pendientes, la conversación de la tarde y lo que hay que pagar el lunes. ¿Cómo puede ser que estés tan cansado y que igual no te puedas dormir?</p>\n<p style=\"margin: 0\">La respuesta corta es que el cansancio y la alerta funcionan por carriles separados. El cansancio es la presión de sueño que se acumula a lo largo del día. La alerta es el nivel de vigilancia del sistema nervioso, y puede seguir alta aunque la presión de sueño esté al máximo. Para dormirse hacen falta las dos cosas a la vez, que el sueño apriete y que la guardia baje.</p>\n<h2 id=\"cuando-el-cansancio-y-la-alerta-conviven\" style=\"margin: 10px 0 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 23px; line-height: 1.25\">Cuando el cansancio y la alerta conviven</h2>\n<p style=\"margin: 0\">El equipo de Dieter Riemann, en la Universidad de Friburgo, revisó en 2010 la evidencia acumulada sobre personas que tienen dificultades persistentes para dormir. Lo que encontraron se repite en estudios muy distintos entre sí… <span style=\"color:#8A958F\">[sigue el texto actual de la nota]</span></p>\n<h2 id=\"el-reloj-de-la-mesa-de-luz-y-la-lista-de-pendientes\" style=\"margin: 10px 0 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 23px; line-height: 1.25\">El reloj de la mesa de luz y la lista de pendientes</h2>\n<p style=\"margin: 0\">Nicole Tang y Allison Harvey, en el King's College de Londres, hicieron un experimento sencillo con 60 personas, la mitad con buen dormir y la mitad con dificultades. A un grupo le pidieron que mirara un reloj mientras intentaba dormirse y al otro que no lo hiciera… <span style=\"color:#8A958F\">[sigue]</span></p>\n<h2 id=\"l-teanina-y-las-ondas-de-la-calma-despierta\" style=\"margin: 10px 0 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 23px; line-height: 1.25\">L-teanina y las ondas de la calma despierta</h2>\n<p style=\"margin: 0\">Antes de dormirse, el cerebro pasa por un estado intermedio que se ve en el electroencefalograma como actividad alfa. Es el ritmo de la calma despierta, con los ojos cerrados y la mente que deja de perseguir cosas… <span style=\"color:#8A958F\">[sigue]</span></p>\n<a href=\"/productos/briosoma-noctis/\" style=\"display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #E4ECE6; text-decoration: none\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/816520fefd.png\" alt=\"\" style=\"width: 64px; height: 64px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px\"><span style=\"display: flex; flex-direction: column\"><span style=\"font-weight: 700; color: #17382C; font-size: 15px\">L-teanina · 200 mg en NOCTIS</span><span style=\"font-size: 14px\">Aminoácido del té. Ver la ficha del ingrediente →</span></span></a>\n<h2 id=\"melisa-de-la-infusion-al-laboratorio\" style=\"margin: 10px 0 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 23px; line-height: 1.25\">Melisa, de la infusión al laboratorio</h2>\n<p style=\"margin: 0\">La melisa, o toronjil, es una planta de jardín pariente de la menta, con un aroma a limón muy reconocible y una larga historia en infusiones de la noche… <span style=\"color:#8A958F\">[sigue]</span></p>\n<a href=\"/productos/briosoma-noctis/\" style=\"display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #E4ECE6; text-decoration: none\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/noctis-melisa.png\" alt=\"\" style=\"width: 64px; height: 64px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px\"><span style=\"display: flex; flex-direction: column\"><span style=\"font-weight: 700; color: #17382C; font-size: 15px\">Melisa · 140 mg en NOCTIS</span><span style=\"font-size: 14px\">Extracto seco. Ver la ficha del ingrediente →</span></span></a>\n<h2 id=\"cinco-habitos-para-la-ultima-hora-del-dia\" style=\"margin: 10px 0 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 23px; line-height: 1.25\">Cinco hábitos para la última hora del día</h2>\n<p style=\"margin: 0\">Ningún ingrediente reemplaza lo que pasa en la última hora antes de acostarte. Estos son los cambios con mejor respaldo para que la guardia baje sola.</p>\n<ol style=\"margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px\"><li style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #F8F7DE\"><span style=\"flex-shrink: 0; width: 32px; height: 32px; border-radius: 16px; background: #17382C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px\">1</span><span style=\"font-weight: 600; color: #17382C\">Pendientes por escrito</span></li><li style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #F8F7DE\"><span style=\"flex-shrink: 0; width: 32px; height: 32px; border-radius: 16px; background: #17382C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px\">2</span><span style=\"font-weight: 600; color: #17382C\">Reloj fuera de la vista</span></li><li style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #F8F7DE\"><span style=\"flex-shrink: 0; width: 32px; height: 32px; border-radius: 16px; background: #17382C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px\">3</span><span style=\"font-weight: 600; color: #17382C\">La cama no es una oficina</span></li><li style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #F8F7DE\"><span style=\"flex-shrink: 0; width: 32px; height: 32px; border-radius: 16px; background: #17382C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px\">4</span><span style=\"font-weight: 600; color: #17382C\">Levantarse si el sueño no llega</span></li><li style=\"display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #F8F7DE\"><span style=\"flex-shrink: 0; width: 32px; height: 32px; border-radius: 16px; background: #17382C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px\">5</span><span style=\"font-weight: 600; color: #17382C\">Actividades sin decisiones</span></li></ol>\n<h2 id=\"en-resumen\" style=\"margin: 10px 0 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 23px; line-height: 1.25\">En resumen</h2>\n<p style=\"margin: 0\">Estar cansado no garantiza dormirse, porque el cansancio y la alerta van por carriles separados y la guardia puede seguir alta con el cuerpo agotado… <span style=\"color:#8A958F\">[sigue]</span></p>\n</div>\n\n<aside style=\"margin: 24px 16px 0; padding: 18px; border-radius: 16px; background: #1F3A2E; color: #F8F7DE; display: flex; flex-direction: column; gap: 10px\">\n<p style=\"margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #C9D6CC\">PARA TU RUTINA DE LA NOCHE</p>\n<p style=\"margin: 0; font-family: Lora, Georgia, serif; font-size: 21px; font-weight: 600\">NOCTIS</p>\n<p style=\"margin: 0; font-size: 15px\">Magnesio, L-triptófano, L-teanina, melisa, zinc y vitamina B6: cofactores que el organismo usa en su propio ciclo de descanso.</p>\n<a href=\"/productos/briosoma-noctis/\" style=\"display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 25px; background: #F8F7DE; color: #17382C; font-weight: 600; text-decoration: none\">Conocé NOCTIS</a>\n</aside>\n\n<details style=\"margin: 20px 16px 0; border: 1px solid #D9D7C2; border-radius: 14px\">\n<summary style=\"min-height: 52px; display: flex; align-items: center; padding: 0 18px; cursor: pointer; font-weight: 600; color: #17382C; font-size: 15px\">Referencias (14 estudios)</summary>\n<div style=\"padding: 0 18px 16px; font-size: 13px; color: #5B6B63\">La lista completa de estudios de la nota actual, con autor, año y revista.</div>\n</details>\n\n<section aria-label=\"Seguí leyendo\" style=\"padding: 28px 16px; display: flex; flex-direction: column; gap: 14px\">\n<h2 id=\"segui-leyendo\" style=\"margin: 0; font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 22px\">Seguí leyendo</h2>\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px\"><a href=\"/blog/posts/dormir-con-calor-sueno-2407c3e072a9/\" data-cat=\"Descanso\" style=\"display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #36454F\"><div style=\"height: 120px; border-radius: 14px; background: #F8F7DE; display: flex; align-items: center; justify-content: center; overflow: hidden\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/6911594e86.jpg\" alt=\"\" style=\"height: 86%; width: auto; object-fit: contain; display: block\"></div><span style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #A86344\">DESCANSO · 9 MIN</span><span style=\"font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 17px; line-height: 1.25\">Dormir con calor: qué le pasa a tu sueño cuando suben las temperaturas</span></a><a href=\"/blog/posts/ritmo-circadiano-24-horas-8fe872e75a60/\" data-cat=\"Ritmo\" style=\"display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #36454F\"><div style=\"height: 120px; border-radius: 14px; background: #F8F7DE; display: flex; align-items: center; justify-content: center; overflow: hidden\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/3f2dda3476.jpg\" alt=\"\" style=\"height: 86%; width: auto; object-fit: contain; display: block\"></div><span style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #A86344\">RITMO · 9 MIN</span><span style=\"font-family: Lora, Georgia, serif; font-weight: 600; color: #17382C; font-size: 17px; line-height: 1.25\">Tu día tiene un horario interno: cómo acompañar las 24 horas de tu sistema nervioso</span></a></div>\n<a href=\"/chequeo-descanso/\" style=\"display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 0 18px; border-radius: 27px; background: #17382C; color: #FFFFFF; text-decoration: none; font-weight: 600; margin-top: 8px\"><span>¿Cómo está tu descanso? Autochequeo</span><span aria-hidden=\"true\">→</span></a>\n</section>\n</article>\n\n<footer style=\"padding: 24px 16px 40px; background: #17382C; color: #F8F7DE; display: flex; flex-direction: column; gap: 10px\">\n<p style=\"margin: 0; font-family: Lora, Georgia, serif; font-size: 21px\">Un hábito por semana, en tu mail</p>\n<p style=\"margin: 0; font-size: 15px\">Te mandamos el autochequeo que elijas y, cada semana, un hábito simple para tu día y tu noche.</p>\n<label for=\"mail-h\" style=\"font-size: 14px\">Tu mail</label>\n<input id=\"mail-h\" type=\"email\" placeholder=\"nombre@mail.com\" style=\"height: 48px; border-radius: 10px; border: none; padding: 0 12px; font-size: 16px; font-family: Montserrat, Arial, sans-serif\">\n<a href=\"#\" onClick=\"{{ subscribe }}\" style=\"display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #A86344; color: #FFFFFF; font-weight: 600; text-decoration: none\">Quiero recibirlo</a>\n<div style=\"height: 1px; background: #37644D; margin: 14px 0 6px\"></div>\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 15px\">\n<a href=\"/productos/briosoma-focus-suplemento-concentracion/\" style=\"color: #F8F7DE\">FOCUS</a>\n<a href=\"/blog/\" style=\"color: #F8F7DE\">La ciencia</a>\n<a href=\"/productos/briosoma-noctis/\" style=\"color: #F8F7DE\">NOCTIS</a>\n<a href=\"/politica-de-devolucion/\" style=\"color: #F8F7DE\">Envíos y cambios</a>\n<a href=\"/productos/protocolo-circadiano/\" style=\"color: #F8F7DE\">Protocolo Circadiano</a>\n<a href=\"https://wa.me/5493454117628\" style=\"color: #F8F7DE\">Ayuda por WhatsApp</a>\n</div>\n<div style=\"grid-column: 1 / -1; margin-top: 18px; padding-top: 18px; border-top: 1px solid #37644D; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.5; color: #C9D6CC\">\n<div style=\"display: flex; flex-direction: column; gap: 8px\"><span style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F8F7DE\">MEDIOS DE PAGO</span><div style=\"display: flex; flex-wrap: wrap; gap: 6px\" aria-label=\"Medios de pago\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/b937c93e17.png\" alt=\"Mercado Pago\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/87b57bba3d.png\" alt=\"Visa\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/edc90be409.png\" alt=\"Mastercard\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/ca19bde2c0.png\" alt=\"American Express\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/80c0ff649b.png\" alt=\"Diners Club\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/af7006e633.png\" alt=\"Banelco\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/5828757099.png\" alt=\"Cabal\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/99f1091980.png\" alt=\"Link\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/b8960ea4d0.png\" alt=\"Naranja X\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/bc11b1d0be.png\" alt=\"Nativa\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/02419fec81.png\" alt=\"Cencosud\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/ecfe785188.png\" alt=\"Argencard\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/1aaf53f009.png\" alt=\"Cabal Débito\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/1279c76687.png\" alt=\"Provincia NET\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/a34223ab1a.png\" alt=\"Maestro\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/dc8fa6c066.png\" alt=\"Visa Débito\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/74dd55fb50.png\" alt=\"Pago Fácil\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/be977954be.png\" alt=\"Rapipago\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span></div><span style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F8F7DE\">ENVÍOS</span><div style=\"display: flex; flex-wrap: wrap; gap: 6px\" aria-label=\"Envíos\"><span style=\"display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 34px; padding: 3px; border-radius: 6px; background: #FFFFFF\"><img src=\"https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@9184be8e063c1d83f390270845c33b6b174e47b0/a/e890c634ca.png\" alt=\"Bluemail\" style=\"max-width: 100%; max-height: 100%; object-fit: contain; display: block\"></span></div></div>\n<div style=\"display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center\">\n<a href=\"/contacto/?order_cancellation_without_id=true\" style=\"display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid #F8F7DE; color: #F8F7DE; font-weight: 600; font-size: 14px; text-decoration: none\">Botón de arrepentimiento</a>\n<a href=\"/terminos-y-condiciones/\" style=\"color: #F8F7DE\">Términos y condiciones</a>\n<a href=\"/politica-de-privacidad/\" style=\"color: #F8F7DE\">Política de privacidad</a>\n<a href=\"/politica-de-devolucion/\" style=\"color: #F8F7DE\">Cambios y devoluciones</a>\n<a href=\"https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario\" style=\"color: #F8F7DE\">Defensa de las y los consumidores</a>\n</div>\n<div style=\"display: flex; gap: 14px; align-items: flex-start\">\n<a href=\"http://qr.afip.gob.ar/?qr=2ixuvOLV6cM0JWPS6Zj6Yw,,\" target=\"_F960AFIPInfo\" rel=\"noopener\" style=\"flex-shrink: 0; display: block; width: 64px; background: #FFFFFF; border-radius: 6px; overflow: hidden\"><img src=\"https://www.afip.gob.ar/images/f960/DATAWEB.jpg\" alt=\"Data Fiscal\" border=\"0\" style=\"width: 64px; height: auto; display: block\"></a>\n<p style=\"margin: 0\">BRIOSOMA S.R.L. · CUIT 30-71906101-6 · IVA Responsable Inscripto · Nicaragua 4817, Ciudad Autónoma de Buenos Aires · <a href=\"mailto:info@briosoma.com.ar\" style=\"color: #F8F7DE\">info@briosoma.com.ar</a> · Tel. y WhatsApp <a href=\"https://wa.me/5493454117628\" style=\"color: #F8F7DE\">3454 11-7628</a></p>\n</div>\n<p style=\"margin: 0\">Defensa de las y los consumidores: para reclamos ingresá <a href=\"https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario\" style=\"color: #F8F7DE\">aquí</a>. En la Ciudad de Buenos Aires, línea gratuita 147.</p>\n<p style=\"margin: 0\">© 2026 BríoSoma. Precios en pesos argentinos con IVA incluido.</p>\n</div>\n</footer>\n</div>", logic: function (DCLogic, BS) {
+class Component extends DCLogic {
+  renderVals() { return { hasCart: false, cartCount: 0 }; }
+}
+var __r = Component.prototype.renderVals;
+Component.prototype.renderVals = function () { return BS.enhance("Nota.dc.html", this, __r.call(this)); };
+return Component; } });
+
+(function(){function go(){try{BS.clarity();BS.start();}catch(e){document.documentElement.classList.add("bs-native");if(window.console)console.error("[BríoSoma]",e);}}if(document.readyState!=="loading"||document.getElementById("bs-root"))go();else document.addEventListener("DOMContentLoaded",go);document.addEventListener("DOMContentLoaded",function(){try{BS.refresh();}catch(e){}});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)BS.track("contact",{origen:"whatsapp"});},true);})();
