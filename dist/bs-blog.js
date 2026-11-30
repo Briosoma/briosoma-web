@@ -494,6 +494,18 @@
     BS.__wideHeroRun = run;
   })();
 
+  // Preguntas predeterminadas: abren el asistente de la web (window.BSChat) si cargó; si no, siguen yendo a WhatsApp.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"][href*="text="]');
+    if (!a || !window.BSChat || typeof window.BSChat.abrir !== 'function') return;
+    var txt = '';
+    try { txt = decodeURIComponent((a.getAttribute('href').split('text=')[1] || '').replace(/\+/g, ' ')); } catch (x) { return; }
+    var m = txt.match(/^Hola, tengo una pregunta(?: sobre (.+?))?: (.+)$/);
+    if (!m) return;
+    e.preventDefault(); e.stopPropagation();
+    try { window.BSChat.abrir(m[1] ? m[1] + ': ' + m[2] : m[2]); } catch (x) { window.open(a.href, '_blank'); }
+  }, true);
+
   BS.afterRender = function (el) {
     try { if (!BS.__hashDone && location.hash.length > 1) { var ht = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (ht && el.contains(ht)) { BS.__hashDone = true; setTimeout(function () { ht.scrollIntoView(); }, 300); } } } catch (e) {}
     try { BS.decorateHeader(el); } catch (e) {}
