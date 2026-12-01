@@ -568,6 +568,12 @@
   BS.afterRender = function (el) {
     try { if (!BS.__hashDone && location.hash.length > 1) { var ht = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (ht && el.contains(ht)) { BS.__hashDone = true; setTimeout(function () { ht.scrollIntoView(); }, 300); } } } catch (e) {}
     try { BS.decorateHeader(el); } catch (e) {}
+    try { el.querySelectorAll('video[autoplay]').forEach(function (v) {
+      if (v.dataset.bsplay) return; v.dataset.bsplay = '1';
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); }); }, { threshold: 0.1 }).observe(v); } else go();
+    }); } catch (e) {}
     try { BS.__wideHeroRun && BS.__wideHeroRun(); } catch (e) {}
     if (window.BSResenas && BSResenas.init) BSResenas.init(el);
   };
