@@ -477,6 +477,66 @@
       hd.insertBefore(bt, hd.firstChild); hd.classList.add('bs-hd-m');
     }
   };
+  /* ---------- La ciencia: notas nuevas del blog aparecen solas ----------
+     Toma las notas que Tiendanube lista en /blog/ y que no están en la lista armada.
+     Imagen: la de la nota con texto alternativo que diga "ciencia" (si existe), si no la portada.
+     Minutos: se cuentan las palabras de la nota. Categoría: por palabras clave. */
+  BS._bx = BS._bx || {};
+  BS.blogCat = function (s) {
+    s = (s || '').toLowerCase();
+    if (/sue[nñ]o|dorm|descans|noche|insomn|melaton/.test(s)) return 'Descanso';
+    if (/ritmo|circadian|horario|\bluz\b|estr[eé]s|estacion|primavera|verano|invierno|ciclo/.test(s)) return 'Ritmo';
+    if (/magnesio|ginseng|ginkgo|centella|melena de le|tript[oó]fano|teanina|melisa|zinc|vitamina|ingrediente|sinergia/.test(s)) return 'Ingredientes';
+    return 'Energía y foco';
+  };
+  BS.blogExtra = function (base, redraw) {
+    var known = {};
+    base.forEach(function (p) { known[(p.href || '').replace(/\/+$/, '')] = 1; });
+    known['/blog/posts/cansado-sin-dormir-teanina-melisa-2195f7fe036b'] = 1;
+    if (document.readyState === 'loading' && !BS._bxWait) {
+      BS._bxWait = 1; document.addEventListener('DOMContentLoaded', function () { redraw(); });
+    }
+    var extra = [];
+    [].forEach.call(document.querySelectorAll('.post-item'), function (el) {
+      if (el.closest('#bs-root')) return;
+      var a = el.querySelector('a[href*="/blog/posts/"]'); if (!a) return;
+      var h = a.getAttribute('href').split('?')[0].replace(/\/+$/, '');
+      if (known[h]) return; known[h] = 1;
+      var t = ((el.querySelector('.post-item-title') || a).textContent || '').trim();
+      var sum = ((el.querySelector('.post-item-summary') || {}).textContent || '');
+      var im = el.querySelector('img'), src = '';
+      if (im) {
+        var ss = im.getAttribute('data-srcset') || im.getAttribute('srcset') || '';
+        if (ss) {
+          var parts = ss.split(',').map(function (x) { return x.trim().split(/\s+/); });
+          var pick = parts.filter(function (p) { return p[1] === '640w'; })[0] || parts[parts.length - 1];
+          src = pick[0];
+        } else src = im.getAttribute('data-src') || im.getAttribute('src') || '';
+      }
+      var info = BS._bx[h];
+      if (!info) {
+        info = BS._bx[h] = { m: 0, img: '' };
+        fetch(h + '/' + location.search, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+          var d = new DOMParser().parseFromString(html, 'text/html');
+          var body = d.querySelector('.post-content');
+          if (!body) return;
+          var words = (body.textContent || '').split(/\s+/).filter(Boolean).length;
+          info.m = Math.max(2, Math.round(words / 200));
+          var mark = [].filter.call(body.querySelectorAll('img'), function (i) { return /ciencia/i.test((i.getAttribute('alt') || '') + ' ' + (i.getAttribute('title') || '')); })[0];
+          if (mark) info.img = mark.getAttribute('src') || mark.getAttribute('data-src') || '';
+          redraw();
+        }).catch(function () {});
+      }
+      extra.push({ cat: BS.blogCat(t + ' ' + sum), t: t, m: info.m || 6, img: info.img || src, href: h + '/' });
+    });
+    return extra.concat(base);
+  };
+  /* En la nota, la ilustración de La ciencia no se muestra (ya está la portada) */
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.post-content img[alt*="ciencia" i],.post-content img[title*="ciencia" i]{display:none!important}';
+    (document.head || document.documentElement).appendChild(st);
+  })();
   BS.MENU = [['/', 'Inicio'], ['/productos/briosoma-focus-suplemento-concentracion/', 'FOCUS'], ['/productos/briosoma-noctis/', 'NOCTIS'],
     ['/productos/protocolo-circadiano/', 'Protocolo Circadiano'], ['/#autochequeo', 'Autochequeos'], ['/blog/', 'La ciencia'], ['/nuestra-filosofia/', 'Quiénes somos'], ['/politica-de-devolucion/', 'Cambios y devoluciones']];
   BS.closeMenu = function () {
