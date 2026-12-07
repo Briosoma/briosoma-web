@@ -412,7 +412,7 @@
     var t = (window.LS && LS.template) || '';
     var path = location.pathname.replace(/\/+$/, '/') || '/';
     var pc = window.innerWidth >= 900;
-    var CHQ = { '/chequeo-descanso/': 'Chequeo', '/chequeo-energia/': 'Energia', '/chequeo-ritmo/': 'Ritmo', '/politica-de-devolucion/': 'Devoluciones', '/nuestra-filosofia/': 'Nosotros', '/compra-mayorista/': 'Mayorista' };
+    var CHQ = { '/chequeo-descanso/': 'Chequeo', '/chequeo-energia/': 'Energia', '/chequeo-ritmo/': 'Ritmo', '/politica-de-devolucion/': 'Devoluciones', '/nuestra-filosofia/': 'Nosotros', '/compra-mayorista/': 'Mayorista', '/terminos-y-condiciones/': 'Terminos', '/politica-de-privacidad/': 'Privacidad' };
     if (CHQ[path]) return { page: CHQ[path] + '.dc.html', frame: pc };
     if (t === 'home' || path === '/') return { page: pc ? 'HomePC.dc.html' : 'Home.dc.html' };
     if (t === 'product' && window.LS && LS.product) {
