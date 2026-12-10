@@ -630,7 +630,19 @@
     ov.addEventListener('click', function (ev) { if (ev.target !== big) close(); }); document.addEventListener('keydown', key); x.focus();
   }, true);
 
+  /* Anclas (#autochequeo, etc.): que el título no quede tapado por el encabezado fijo */
+  BS.setScrollPad = function () {
+    try {
+      var hd = document.querySelector('#bs-root header'); if (!hd) return;
+      var b = hd.getBoundingClientRect().bottom, top = Math.max(0, hd.getBoundingClientRect().top);
+      var cs = getComputedStyle(hd), stuck = cs.position === 'sticky' || cs.position === 'fixed';
+      var h = stuck ? Math.max(b, hd.offsetHeight + top) : 0;
+      document.documentElement.style.scrollPaddingTop = Math.round(h + 16) + 'px';
+    } catch (e) {}
+  };
+  window.addEventListener('resize', function () { BS.setScrollPad(); });
   BS.afterRender = function (el) {
+    try { BS.setScrollPad(); } catch (e) {}
     try { if (!BS.__hashDone && location.hash.length > 1) { var ht = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (ht && el.contains(ht)) { BS.__hashDone = true; setTimeout(function () { ht.scrollIntoView(); }, 300); } } } catch (e) {}
     try { BS.decorateHeader(el); } catch (e) {}
     /* Videos: cada uno baja recién cuando está por llegar a la pantalla (data-bssrc → src), y los autoplay arrancan muteados */
