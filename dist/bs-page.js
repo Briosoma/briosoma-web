@@ -597,6 +597,13 @@
     BS.__wideHeroRun = run;
   })();
 
+  // "Escribí la tuya en el chat": abre el globo del asistente vacío para que la persona escriba (si no cargó, va a WhatsApp).
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-bs-chat]');
+    if (!a || !window.BSChat || typeof window.BSChat.abrir !== 'function') return;
+    e.preventDefault(); e.stopPropagation();
+    try { window.BSChat.abrir(); } catch (x) { window.open(a.href, '_blank'); }
+  }, true);
   // Preguntas predeterminadas: abren el asistente de la web (window.BSChat) si cargó; si no, siguen yendo a WhatsApp.
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"][href*="text="]');
