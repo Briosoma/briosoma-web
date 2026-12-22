@@ -259,6 +259,23 @@
 
   /* ---------- Suscripción (newsletter nativo de Tiendanube) ---------- */
   BS.validEmail = function (m) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(m || '').trim()); };
+  /* Tiendanube exige reCAPTCHA v3 en el newsletter (window.recaptchaEnabled): sin el token
+     el alta no se guarda, aunque la respuesta sea igual. Se pide el token como el formulario nativo. */
+  BS.recaptchaToken = function () {
+    var k = window.recaptchaV3 && window.recaptchaV3.siteKey;
+    if (!window.recaptchaEnabled || !k) return Promise.resolve('');
+    function exec() {
+      return new Promise(function (res) { grecaptcha.ready(function () { grecaptcha.execute(k, { action: 'createContact' }).then(res, function () { res(''); }); }); });
+    }
+    if (window.grecaptcha && grecaptcha.execute) return exec();
+    return new Promise(function (res) {
+      var s = document.createElement('script');
+      s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(k);
+      s.onload = function () { exec().then(res); };
+      s.onerror = function () { res(''); };
+      document.head.appendChild(s);
+    });
+  };
   BS.subscribe = function (email, origen) {
     email = String(email || '').trim();
     if (!BS.validEmail(email)) return Promise.resolve({ ok: false, error: 'email' });
@@ -269,10 +286,16 @@
     fd.append('type', 'newsletter');
     fd.append('contact', 'Suscribirme');
     fd.append('winnie-pooh', '');
-    BS.track('generate_lead', { origen: origen || '' });
-    return fetch(location.pathname, { method: 'POST', body: fd, credentials: 'same-origin' })
-      .then(function (r) { return { ok: r.ok }; })
-      .catch(function () { return { ok: false, error: 'red' }; });
+    return BS.recaptchaToken().then(function (tok) {
+      if (window.recaptchaEnabled && !tok) return { ok: false, error: 'captcha' };
+      if (tok) { fd.append('g-recaptcha-response', tok); fd.append('action', 'createContact'); }
+      return fetch(location.pathname, { method: 'POST', body: fd, credentials: 'same-origin' })
+        .then(function (r) { return { ok: r.ok }; });
+    }).catch(function () { return { ok: false, error: 'red' }; }).then(function (res) {
+      /* Lead solo cuando el alta salió bien */
+      if (res.ok) BS.track('generate_lead', { origen: origen || '' });
+      return res;
+    });
   };
 
   /* ---------- Medición: un solo punto para GA4/Google Ads, Meta y Clarity ---------- */
@@ -408,8 +431,9 @@
       var inp = box && box.querySelector('input[type=email]');
       var mail = inp ? inp.value : '';
       if (!BS.validEmail(mail)) { if (inp) { inp.focus(); inp.style.outline = '3px solid #A86344'; } return; }
-      BS.subscribe(mail, 'pie ' + page.replace('.dc.html', '')).then(function () {
-        if (box) box.innerHTML = '<p style="margin:0;font-weight:600">¡Listo! Ya estás en la lista.</p>';
+      BS.subscribe(mail, 'pie ' + page.replace('.dc.html', '')).then(function (res) {
+        if (res && res.ok) { BS.subOk = true; BS.marcarSuscripto(); }
+        else if (inp) { inp.style.outline = '3px solid #A86344'; inp.setAttribute('aria-invalid', 'true'); }
       });
     };
     return v;
@@ -676,7 +700,20 @@
     } catch (e) {}
   };
   window.addEventListener('resize', function () { BS.setScrollPad(); });
+  /* El dibujo de la página repone el formulario: el aviso se vuelve a poner después de cada dibujo */
+  BS.marcarSuscripto = function () {
+    if (!BS.subOk) return;
+    var ins = document.querySelectorAll('#bs-root input[type=email]');
+    for (var i = 0; i < ins.length; i++) {
+      var box = ins[i].parentElement, a = box && box.querySelector('a[href="#"]');
+      if (a && /Quiero recibirlo/.test(a.textContent)) {
+        ins[i].style.display = 'none'; a.style.display = 'none';
+        if (!box.querySelector('.bs-sub-ok')) { var p = document.createElement('p'); p.className = 'bs-sub-ok'; p.style.cssText = 'margin:0;font-weight:600'; p.textContent = '¡Listo! Ya estás en la lista.'; box.appendChild(p); }
+      }
+    }
+  };
   BS.afterRender = function (el) {
+    try { BS.marcarSuscripto(); } catch (e) {}
     try { BS.setScrollPad(); } catch (e) {}
     try { if (!BS.__hashDone && location.hash.length > 1) { var ht = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (ht && el.contains(ht)) { BS.__hashDone = true; setTimeout(function () { ht.scrollIntoView(); }, 300); } } } catch (e) {}
     try { BS.decorateHeader(el); } catch (e) {}
