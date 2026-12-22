@@ -1041,7 +1041,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
@@ -1481,7 +1481,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
@@ -1921,7 +1921,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
@@ -2361,7 +2361,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
@@ -2801,7 +2801,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
@@ -3241,7 +3241,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
@@ -3681,7 +3681,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
@@ -4121,7 +4121,7 @@ class Component extends DCLogic {
           try { localStorage.setItem('bs_chequeos_sesion', j.sesion); } catch (e) {}
           this.bsMerge(j.historial);
           this.setState({ all: this.bsLoadAll(), email: j.email, cons: j.consentimientos, baja: j.baja, srv: j, aviso: 'Listo, entraste. Tus chequeos quedan guardados en ' + j.email + '.' });
-          this.bsTrack('generate_lead', { metodo: 'enlace' });
+          /* Sin Lead: quien entra con el enlace ya mandó su Lead (con el mail) al guardar */
         } else this.setState({ aviso: 'Ese enlace ya se usó o venció. Pedí uno nuevo abajo, con tu mail.' });
       }).catch(() => {});
     } else if (this.bsSesion()) {
