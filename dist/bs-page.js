@@ -5096,7 +5096,7 @@ return Component; } });
      todavía no existe (404), se muestra esta copia para revisar el diseño. */
   if (mb) {
     if (!PRUEBA) return;
-    var BASES = {noches: "<h2>Bases y condiciones · 21 noches de verano</h2>\n<ol>\n<li><strong>Organizador.</strong> Briosoma S.R.L., con domicilio en Nicaragua 4817, Ciudad Autónoma de Buenos Aires. Contacto: info@briosoma.com.ar.</li>\n<li><strong>Vigencia.</strong> El programa se puede pedir desde el 13 de enero de 2027 a las 9:00 hasta el 7 de febrero de 2027 a las 23:59, hora de Argentina.</li>\n<li><strong>Participación.</strong> Es gratuita y sin obligación de compra. Pueden participar personas mayores de 18 años con domicilio en la República Argentina.</li>\n<li><strong>Cómo participar.</strong> Hay que pedir el programa por mensaje en Instagram o en Facebook, dejar un mail válido y aceptar la suscripción al newsletter de BríoSoma, de la que se puede dar de baja en cualquier momento.</li>\n<li><strong>Premio.</strong> Un frasco de NOCTIS para cada una de las tres primeras personas que completen el chequeo final desde el 3 de febrero de 2027 a las 10:00, según el registro horario del servidor, habiendo pedido el programa antes de esa hora. No hay sorteo. Un premio por persona y por mail.</li>\n<li><strong>Ganadores.</strong> Se notifican por mail hasta el 8 de febrero de 2027 y tienen 7 días para responder con sus datos de envío. El envío no tiene cargo. Si un ganador no responde en ese plazo, el premio pasa a la siguiente persona del registro.</li>\n<li><strong>Datos personales.</strong> <mark>[BORRADOR PENDIENTE DE APROBACIÓN]</mark> Para participar se registran el mail, el programa elegido, el origen de la inscripción (la red o la publicación desde la que se llegó), un código al azar que identifica la inscripción, la fecha y hora de la inscripción y, si se completa el chequeo final, la fecha y hora en que se completó. Las respuestas del chequeo final no se guardan: el resultado se calcula y se muestra solo en la pantalla de quien lo completa. Los datos se usan para enviar el programa y sus recordatorios, el newsletter de BríoSoma, que incluye un beneficio de primera compra, y para definir y contactar a los ganadores; a ellos se les piden además los datos de envío del premio. No se usan para armar perfiles ni para publicidad personalizada, y no se ceden a terceros, salvo a los proveedores que prestan el servicio (envío de mails, mensajería de Instagram y Facebook, y alojamiento de la planilla de registro). Plazos. El cierre del programa es el último día para hacer el chequeo final: el 7 de marzo de 2027 para 21 noches de verano. A los 90 días del cierre se borran la planilla de registro (mail, programa, origen, código y horas de inscripción y del chequeo) y el mail, el código y la etiqueta del programa guardados en el contacto de la herramienta de mensajería; el contacto en sí se conserva, porque puede haber escrito por otros temas, y los mensajes de la conversación quedan en Instagram o Facebook según sus propias reglas. El mail del newsletter, junto con el último programa elegido, se guarda mientras la persona siga suscripta; se puede dar de baja en cualquier momento desde el enlace de cada mail y, si pide que se borre, se elimina. Los datos de envío de los ganadores se guardan hasta 90 días después de la entrega del premio. Se puede pedir el acceso, la rectificación o la supresión de los datos escribiendo a info@briosoma.com.ar, según la Ley 25.326 de Protección de Datos Personales. La Agencia de Acceso a la Información Pública, órgano de control de esa ley, atiende las denuncias y reclamos por su incumplimiento.</li>\n<li><strong>Salud.</strong> El programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada.</li>\n<li><strong>Aceptación.</strong> Participar implica aceptar estas bases. El organizador puede modificarlas por causas justificadas, informándolo en esta misma página.</li>\n</ol>"};
+    var BASES = {noches: "<h2>Bases y condiciones · 21 noches de verano</h2>\n<ol>\n<li><strong>Organizador.</strong> Briosoma S.R.L., con domicilio en Nicaragua 4817, Ciudad Autónoma de Buenos Aires. Contacto: info@briosoma.com.ar.</li>\n<li><strong>Vigencia.</strong> El programa se puede pedir desde el 13 de enero de 2027 a las 9:00 hasta el 7 de febrero de 2027 a las 23:59, hora de Argentina.</li>\n<li><strong>Participación.</strong> Es gratuita y sin obligación de compra. Pueden participar personas mayores de 18 años con domicilio en la República Argentina.</li>\n<li><strong>Cómo participar.</strong> Hay que pedir el programa por mensaje en Instagram o en Facebook, dejar un mail válido y aceptar estas bases y la suscripción a los mails de BríoSoma (newsletter), de la que se puede dar de baja en cualquier momento. Sin esa aceptación no hay inscripción. Cada inscripción recibe un link personal al programa, que llega por mensaje y en los mails del programa.</li>\n<li><strong>Premio.</strong> Un frasco de NOCTIS para cada una de las tres primeras personas que completen el chequeo final desde el 3 de febrero de 2027 a las 10:00, entre quienes siguen suscriptas a nuestros mails, según el registro horario del servidor. Para competir hay que haber pedido el programa antes de esa hora aceptando los mails de BríoSoma, completar el chequeo final desde el link personal y seguir suscripto a los mails de BríoSoma en el momento de completarlo. Si una de las tres primeras personas no cumple alguna de estas condiciones, el premio pasa a la siguiente del registro que sí las cumpla. El chequeo final hecho sin el link personal muestra el resultado, pero no queda registrado ni participa. No hay sorteo. Un premio por persona y por mail.</li>\n<li><strong>Ganadores.</strong> Se notifican por mail hasta el 8 de febrero de 2027 y tienen 7 días para responder con sus datos de envío. El envío no tiene cargo. Si un ganador no responde en ese plazo, el premio pasa a la siguiente persona del registro que cumpla las condiciones del punto 5.</li>\n<li><strong>Datos personales.</strong> <mark>[BORRADOR PENDIENTE DE APROBACIÓN]</mark> Para participar se registran el mail, el programa elegido, el origen de la inscripción (la red o la publicación desde la que se llegó), un código al azar que identifica la inscripción, la fecha y hora de la inscripción y, si se completa el chequeo final, la fecha y hora en que se completó y si en ese momento la persona seguía suscripta a los mails de BríoSoma. Las respuestas del chequeo final no se guardan: el resultado se calcula y se muestra solo en la pantalla de quien lo completa. Los datos se usan para enviar el programa y sus recordatorios, el newsletter de BríoSoma, que incluye un beneficio de primera compra, y para definir y contactar a los ganadores; a ellos se les piden además los datos de envío del premio. No se usan para armar perfiles ni para publicidad personalizada, y no se ceden a terceros, salvo a los proveedores que prestan el servicio (envío de mails, mensajería de Instagram y Facebook, y alojamiento de la planilla de registro). Plazos. El cierre del programa es el último día para hacer el chequeo final: el 7 de marzo de 2027 para 21 noches de verano. A los 90 días del cierre se borran la planilla de registro (mail, programa, origen, código y horas de inscripción y del chequeo) el mail, el código y la etiqueta del programa guardados en el contacto de la herramienta de mensajería, y el código del programa guardado en la herramienta de mails; el contacto en sí se conserva, porque puede haber escrito por otros temas, y los mensajes de la conversación quedan en Instagram o Facebook según sus propias reglas. El mail del newsletter, junto con el último programa elegido, se guarda mientras la persona siga suscripta; se puede dar de baja en cualquier momento desde el enlace de cada mail y, si pide que se borre, se elimina. Los datos de envío de los ganadores se guardan hasta 90 días después de la entrega del premio. Se puede pedir el acceso, la rectificación o la supresión de los datos escribiendo a info@briosoma.com.ar, según la Ley 25.326 de Protección de Datos Personales. La Agencia de Acceso a la Información Pública, órgano de control de esa ley, atiende las denuncias y reclamos por su incumplimiento.</li>\n<li><strong>Salud.</strong> El programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada.</li>\n<li><strong>Aceptación.</strong> Participar implica aceptar estas bases. El organizador puede modificarlas por causas justificadas, informándolo en esta misma página.</li>\n</ol>"};
     var dibujarBases = function () {
       var slot = document.getElementById('bs-native-slot');
       if (!slot || slot.querySelector('ol') || !BASES[mb[1]]) return;
@@ -5129,12 +5129,14 @@ return Component; } });
 
   /* ---------- Programas ----------
      Las fechas tienen que coincidir con PROGRAMAS en Code-programas.gs: el servidor es el que manda. */
+  /* Condición del premio (Diego, 22/12): va igual en los tres programas, en todo lugar donde se nombre el premio. */
+  var COND_PREMIO = 'entre quienes siguen suscriptos a nuestros mails';
   var P = {
     noches: {
       nombre: '21 noches de verano',
       eyebrow: 'Programa gratis · 21 días',
       bajada: 'En vacaciones, sin alarma, el reloj interno se corre un poco cada día. Este programa lo vuelve a poner en hora con un hábito por día. Si un día se te pasa, retomá al siguiente: no se pierde nada.',
-      premio: 'Los tres primeros en completar el chequeo final se llevan un NOCTIS.',
+      premio: 'Los tres primeros en completar el chequeo final, ' + COND_PREMIO + ', se llevan un NOCTIS.',
       pdf: '', blog: '', blogTxt: 'Leé el artículo sobre cronotipo y vacaciones',
       prodTxt: 'Para tus noches de todos los días',
       prodKey: 'noctis',
@@ -5178,7 +5180,7 @@ return Component; } });
         ['Vas bien, con ajustes', 'Ya tenés una base. Elegí uno de los hábitos de abajo y dale una semana más.'],
         ['Tus noches tienen con qué sostenerse', 'Los hábitos que armaste son los que te van a acompañar cuando vuelva la rutina. Cuidalos en marzo.']]
     }
-    /* mananas: {...} y ritmo: {...} se completan en febrero y marzo con la misma estructura */
+    /* mananas: {...} y ritmo: {...} (premio con COND_PREMIO, igual que noches) se completan en febrero y marzo con la misma estructura */
   };
 
   var c = P[KEY];
@@ -5282,7 +5284,6 @@ return Component; } });
   function lsGet(k) { try { return localStorage.getItem(LS + k) || ''; } catch (e) { return ''; } }
   function lsSet(k, v) { try { localStorage.setItem(LS + k, v); } catch (e) {} }
   var CODIGO_OK = /^[a-f0-9]{40}$/;
-  function emailValido(v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) && v.length <= 120; }
 
   function enviar(datos) {
     if (PRUEBA) {
@@ -5371,10 +5372,8 @@ return Component; } });
 
   /* ---------- Chequeo final ---------- */
   var MSG = {
-    email: 'Revisá tu email: parece que tiene un error.',
     bases: 'Para participar tenés que aceptar las bases.',
     respuestas: 'Falta responder alguna pregunta.',
-    codigo: 'No encontramos tu inscripción con ese link. Escribí el mail con el que te inscribiste.',
     no_abierto: 'El chequeo final todavía no se abrió.',
     cerrado: 'El chequeo final ya cerró.'
   };
@@ -5386,14 +5385,15 @@ return Component; } });
       }).join('') + '</div>';
     }).join('');
     /* BORRADOR 13/1: sin la pregunta 5 de interés (día, noche, ambos). */
+    /* BORRADOR 13/1 (22/12): solo compite quien entra con el link de su programa (código). Sin código se puede
+       hacer el chequeo y ver el resultado, pero no se manda nada al servidor. No hay campo de mail. */
+    var conCodigo = CODIGO_OK.test(lsGet('codigo'));
     return '<div class="bsp-card" id="bsp-form">' + pregs +
-      (lsGet('codigo')
-        ? '<p class="bsp-reconoce">Te reconocemos por el link de tu programa. <a href="#" class="bsp-usar-mail">¿Te inscribiste con otro mail?</a></p>'
-        : '') +
-      '<input class="bsp-email" type="email" placeholder="El mail con el que te inscribiste" aria-label="Tu email" autocomplete="email"' +
-      (lsGet('codigo') ? ' style="display:none"' : '') + '>' +
-      '<div class="bsp-hp"><label>No completar este campo<input type="text" class="bsp-hpi" tabindex="-1" autocomplete="off"></label></div>' +
-      '<label class="bsp-acepta"><input type="checkbox" class="bsp-ok"><span class="bsp-box"></span><span>Acepto las <a href="' + URL_BASES + '" target="_blank" rel="noopener">bases y condiciones</a> de ' + esc(c.nombre) + ' y la suscripción al newsletter de BríoSoma, del que me puedo dar de baja cuando quiera.</span></label>' +
+      (conCodigo
+        ? '<p class="bsp-reconoce">Entraste con el link de tu programa: tu chequeo participa por el premio.</p>' +
+          '<div class="bsp-hp"><label>No completar este campo<input type="text" class="bsp-hpi" tabindex="-1" autocomplete="off"></label></div>' +
+          '<label class="bsp-acepta"><input type="checkbox" class="bsp-ok"><span class="bsp-box"></span><span>Acepto las <a href="' + URL_BASES + '" target="_blank" rel="noopener">bases y condiciones</a> de ' + esc(c.nombre) + '. El premio es para los tres primeros, ' + COND_PREMIO + '.</span></label>'
+        : '<p class="bsp-reconoce">Para participar por el premio, entrá con el link que te mandamos por mensaje de Instagram o por mail. Sin ese link podés hacer el chequeo y ver tu resultado, pero no queda registrado.</p>') +
       '<button type="button" class="bsp-btn bsp-enviar">Ver mi resultado</button>' +
       '<p class="bsp-err" role="alert"></p></div>';
   }
@@ -5409,9 +5409,10 @@ return Component; } });
     var todos = [];
     c.semanas.forEach(function (s) { s.h.forEach(function (h) { todos.push(h[0]); }); });
     var tips = idx.slice(0, 3).map(function (d) { return '<li>' + esc(todos[d - 1]) + '</li>'; }).join('');
-    var cont = resp && resp.ok
-      ? '<strong>Listo, tu chequeo quedó registrado.</strong> Si estás entre los tres primeros, te escribimos por mail para coordinar el envío. ' + esc(c.siguiente) +
-        (resp.repetido ? '<br><span style="opacity:.85">Ya tenías un chequeo final registrado con este mail: vale el primero.</span>' : '')
+    var cont = resp && resp.sinCodigo
+      ? '<strong>Este chequeo no quedó registrado</strong> porque no entraste con el link de tu programa. Para participar por el premio, abrí el link que te mandamos por mensaje de Instagram o por mail y completalo de nuevo. ' + esc(c.siguiente)
+      : resp && resp.ok
+      ? '<strong>Listo, tu chequeo quedó registrado.</strong> El premio es para los tres primeros, ' + COND_PREMIO + ': si te toca, te escribimos por mail para coordinar el envío. ' + esc(c.siguiente)
       : '<strong>No pudimos registrar tu chequeo.</strong> Tu resultado ya lo ves, pero para participar volvé a intentarlo en unos minutos. ' +
         '<button type="button" class="bsp-btn bsp-btn-sm bsp-reintentar" style="margin-top:8px">Reintentar</button>';
     var prodKey = c.prodKey; /* BORRADOR 13/1: el mismo producto para todos (el del programa) */
@@ -5440,14 +5441,6 @@ return Component; } });
     if (!form) return;
     var btn = form.querySelector('.bsp-enviar');
     var err = form.querySelector('.bsp-err');
-    var inMail = form.querySelector('.bsp-email');
-    function pedirMail() {
-      lsSet('codigo', '');
-      var p = form.querySelector('.bsp-reconoce'); if (p) p.parentNode.removeChild(p);
-      inMail.style.display = '';
-    }
-    var usar = form.querySelector('.bsp-usar-mail');
-    if (usar) usar.addEventListener('click', function (ev) { ev.preventDefault(); pedirMail(); });
 
     function mostrar(resp, datos, puntos) {
       var box = document.createElement('div');
@@ -5472,18 +5465,17 @@ return Component; } });
         puntos.push(Number(sel.value));
       }
       var codigo = lsGet('codigo');
-      var email = inMail.value.trim().toLowerCase();
-      if (!CODIGO_OK.test(codigo) && !emailValido(email)) { err.textContent = MSG.email; return; }
+      /* Sin el link del programa: resultado en pantalla, sin registrar nada. */
+      if (!CODIGO_OK.test(codigo)) { mostrar({sinCodigo: true}, null, puntos); return; }
       if (!form.querySelector('.bsp-ok').checked) { err.textContent = MSG.bases; return; }
       /* BORRADOR 13/1: las respuestas no se mandan; el resultado se calcula y se muestra acá.
-         Se identifica con el código guardado en este navegador o, si no hay, con el mail escrito. */
-      var datos = {accion: 'cierre', programa: KEY, acepta: true, hp: form.querySelector('.bsp-hpi').value};
-      if (CODIGO_OK.test(codigo)) datos.codigo = codigo; else datos.email = email;
+         Se identifica solo con el código guardado en este navegador. */
+      var datos = {accion: 'cierre', programa: KEY, acepta: true, codigo: codigo, hp: form.querySelector('.bsp-hpi').value};
       btn.disabled = true; btn.textContent = 'Registrando…';
       enviar(datos).then(function (resp) {
+        if (resp && resp.error === 'codigo') { lsSet('codigo', ''); mostrar({sinCodigo: true}, null, puntos); return; }
         if (resp && !resp.ok && MSG[resp.error]) {
           err.textContent = MSG[resp.error];
-          if (resp.error === 'codigo') pedirMail();
           btn.disabled = false; btn.textContent = 'Ver mi resultado';
           return;
         }
