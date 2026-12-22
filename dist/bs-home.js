@@ -318,7 +318,13 @@
           var ya = false;
           try { ya = sessionStorage.getItem('bs_lead_visita') === '1'; } catch (e) {}
           if (!ya) {
-            fbq('track', 'Lead', safe);
+            /* event_id propio, único y al azar (nada derivado del mail), para poder unirlo con una copia por servidor */
+            var eid = 'bslead_';
+            try { var rb = new Uint8Array(12); crypto.getRandomValues(rb); for (var bi = 0; bi < rb.length; bi++) eid += ('0' + rb[bi].toString(16)).slice(-2); }
+            catch (e) { eid += Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+            BS.leadEventId = eid;
+            try { sessionStorage.setItem('bs_lead_eid', eid); } catch (e) {}
+            fbq('track', 'Lead', safe, { eventID: eid });
             try { sessionStorage.setItem('bs_lead_visita', '1'); } catch (e) {}
           }
         } else if (META[name] === 'Contact') fbq('track', META[name], safe);
