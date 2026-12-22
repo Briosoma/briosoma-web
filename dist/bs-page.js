@@ -5090,7 +5090,7 @@ return Component; } });
   }
 
   /* El código (?c=) o un mail viejo (?e=) que trae el botón de ManyChat se sacan de la URL lo antes posible. */
-  if (m && !m[2] && (QS.has('c') || QS.has('e') || QS.has('i')) && history.replaceState) history.replaceState(null, '', '/programa-' + m[1] + '/');
+  /* La limpieza del código del link la hace tomarCodigoDelLink (archivo de Instagram), más abajo. */
 
   /* Bases: la página real (oculta hasta el lanzamiento) tiene el texto. Solo en modo prueba, si la página
      todavía no existe (404), se muestra esta copia para revisar el diseño. */
@@ -5107,6 +5107,26 @@ return Component; } });
   }
   var KEY = m[1];
   var ES_CIERRE = !!m[2];
+
+  /* BORRADOR 13/1 (22/12): el link personal trae el código como ?c=<código> o #c=<código>, en la página del
+     programa o directo en la del chequeo final (otro celular, recordatorio). Se guarda en este navegador y se borra
+     de la dirección apenas corre este archivo, conservando los utm. Un ?e= o ?i= viejo también se borra.
+     OJO: este archivo carga después del píxel de Meta y de Analytics, así que por sí solo NO garantiza que no vean
+     el código. Para eso está BORRADOR-13-1_fragmento-head.html, que va primero en el <head> del tema y hace lo mismo
+     antes que cualquier medición. Si el fragmento ya lo hizo, acá no queda nada que borrar. */
+  (function tomarCodigoDelLink() {
+    var CLAVE_LS = 'bsp_' + KEY + '_codigo';
+    var q = new URLSearchParams(location.search);
+    var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var cod = (h.get('c') || q.get('c') || '').trim().toLowerCase();
+    if (/^[a-f0-9]{40}$/.test(cod)) { try { localStorage.setItem(CLAVE_LS, cod); } catch (e) {} }
+    var sucio = q.has('c') || q.has('e') || q.has('i') || h.has('c');
+    if (sucio && history.replaceState) {
+      q.delete('c'); q.delete('e'); q.delete('i');
+      var resto = q.toString();
+      history.replaceState(null, '', location.pathname + (resto ? '?' + resto : ''));
+    }
+  })();
 
   var URL_FOCUS = '/productos/briosoma-focus-suplemento-concentracion/';
   var URL_NOCTIS = '/productos/briosoma-noctis/';
@@ -5314,11 +5334,8 @@ return Component; } });
     /* BORRADOR 13/1: la inscripción la hace ManyChat directo con el Apps Script (pedido externo con clave).
        El botón del DM trae solo ?c=<código al azar>, sin mail. La página guarda el código en este navegador
        para reconocer a la persona en el chequeo final, y limpia la dirección. Un ?e= o ?i= viejo se ignora. */
-    var q = QS; /* leída al cargar, antes de limpiar la dirección */
-    var cod = (q.get('c') || '').trim().toLowerCase();
-    if (CODIGO_OK.test(cod)) lsSet('codigo', cod);
-    if (q.has('c') || q.has('e') || q.has('i')) {
-    }
+    /* BORRADOR 13/1 (22/12): el código del link se toma y se borra de la dirección al principio del archivo
+       (tomarCodigoDelLink), en esta página y en la del chequeo final. */
 
     var ahora = ahoraReal();
     var abierto = ahora >= new Date(c.cierreAbre) && ahora <= new Date(c.cierreHasta);
