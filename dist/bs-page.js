@@ -5039,7 +5039,8 @@ return Component; } });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 
-/* BORRADOR 13/1 (22/12/2026): NO publicar. Fechas de 21 noches corridas al 13/1; ver comentarios 'BORRADOR 13/1'. */
+/* BORRADOR 13/1 (22/12/2026): NO publicar. Fechas de 21 noches corridas al 13/1 y sin perfilado:
+   sin pregunta de interés, sin registro de clics, sin mandar respuestas y sin mail en la dirección (?c=<código>). Ver comentarios 'BORRADOR 13/1'. */
 /* BríoSoma · Programas de 21 días (ene a mar 2027). Versión web nueva (tema Ipanema).
    Solo actúa en /programa-<slug>/ y /programa-<slug>-cierre/ (noches, mananas, ritmo).
    Viene de briosoma-programas.js (7/12/2026). En la web nueva va dentro del paquete bs-page.js / bs-blog.js:
@@ -5088,16 +5089,14 @@ return Component; } });
     return new Date();
   }
 
-  /* El mail que trae el botón de ManyChat (?e=) se saca de la URL lo antes posible. */
-  var E_URL = (QS.get('e') || '').trim().toLowerCase(), I_URL = (QS.get('i') || '').toLowerCase();
-  var UTM = (QS.get('utm_source') || 'directo') + '/' + (QS.get('utm_content') || '');
-  if (m && !m[2] && QS.get('e') !== null && history.replaceState) history.replaceState(null, '', '/programa-' + m[1] + '/');
+  /* El código (?c=) o un mail viejo (?e=) que trae el botón de ManyChat se sacan de la URL lo antes posible. */
+  if (m && !m[2] && (QS.has('c') || QS.has('e') || QS.has('i')) && history.replaceState) history.replaceState(null, '', '/programa-' + m[1] + '/');
 
   /* Bases: la página real (oculta hasta el lanzamiento) tiene el texto. Solo en modo prueba, si la página
      todavía no existe (404), se muestra esta copia para revisar el diseño. */
   if (mb) {
     if (!PRUEBA) return;
-    var BASES = {noches: "<h2>Bases y condiciones · 21 noches de verano</h2>\n<ol>\n<li><strong>Organizador.</strong> Briosoma S.R.L., con domicilio en Nicaragua 4817, Ciudad Autónoma de Buenos Aires. Contacto: info@briosoma.com.ar.</li>\n<li><strong>Vigencia.</strong> El programa se puede pedir desde el 13 de enero de 2027 a las 9:00 hasta el 7 de febrero de 2027 a las 23:59, hora de Argentina.</li>\n<li><strong>Participación.</strong> Es gratuita y sin obligación de compra. Pueden participar personas mayores de 18 años con domicilio en la República Argentina.</li>\n<li><strong>Cómo participar.</strong> Hay que pedir el programa por mensaje en Instagram o en Facebook, dejar un mail válido y aceptar la suscripción al newsletter de BríoSoma, de la que se puede dar de baja en cualquier momento.</li>\n<li><strong>Premio.</strong> Un frasco de NOCTIS para cada una de las tres primeras personas que completen el chequeo final desde el 3 de febrero de 2027 a las 10:00, según el registro horario del servidor, habiendo pedido el programa antes de esa hora. No hay sorteo. Un premio por persona y por mail.</li>\n<li><strong>Ganadores.</strong> Se notifican por mail hasta el 8 de febrero de 2027 y tienen 7 días para responder con sus datos de envío. El envío no tiene cargo. Si un ganador no responde en ese plazo, el premio pasa a la siguiente persona del registro.</li>\n<li><strong>Datos personales.</strong> <mark>[PENDIENTE: texto a definir con la web y la Privacidad nueva; no cerrar]</mark> Los datos se usan solo para enviar el programa, el newsletter y el premio, según la Ley 25.326 de Protección de Datos Personales. Se puede pedir su acceso, rectificación o supresión escribiendo a info@briosoma.com.ar.</li>\n<li><strong>Salud.</strong> El programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada.</li>\n<li><strong>Aceptación.</strong> Participar implica aceptar estas bases. El organizador puede modificarlas por causas justificadas, informándolo en esta misma página.</li>\n</ol>"};
+    var BASES = {noches: "<h2>Bases y condiciones · 21 noches de verano</h2>\n<ol>\n<li><strong>Organizador.</strong> Briosoma S.R.L., con domicilio en Nicaragua 4817, Ciudad Autónoma de Buenos Aires. Contacto: info@briosoma.com.ar.</li>\n<li><strong>Vigencia.</strong> El programa se puede pedir desde el 13 de enero de 2027 a las 9:00 hasta el 7 de febrero de 2027 a las 23:59, hora de Argentina.</li>\n<li><strong>Participación.</strong> Es gratuita y sin obligación de compra. Pueden participar personas mayores de 18 años con domicilio en la República Argentina.</li>\n<li><strong>Cómo participar.</strong> Hay que pedir el programa por mensaje en Instagram o en Facebook, dejar un mail válido y aceptar la suscripción al newsletter de BríoSoma, de la que se puede dar de baja en cualquier momento.</li>\n<li><strong>Premio.</strong> Un frasco de NOCTIS para cada una de las tres primeras personas que completen el chequeo final desde el 3 de febrero de 2027 a las 10:00, según el registro horario del servidor, habiendo pedido el programa antes de esa hora. No hay sorteo. Un premio por persona y por mail.</li>\n<li><strong>Ganadores.</strong> Se notifican por mail hasta el 8 de febrero de 2027 y tienen 7 días para responder con sus datos de envío. El envío no tiene cargo. Si un ganador no responde en ese plazo, el premio pasa a la siguiente persona del registro.</li>\n<li><strong>Datos personales.</strong> <mark>[BORRADOR PENDIENTE DE APROBACIÓN]</mark> Para participar se registran el mail, el programa elegido, el origen de la inscripción (la red o la publicación desde la que se llegó), un código al azar que identifica la inscripción, la fecha y hora de la inscripción y, si se completa el chequeo final, la fecha y hora en que se completó. Las respuestas del chequeo final no se guardan: el resultado se calcula y se muestra solo en la pantalla de quien lo completa. Los datos se usan para enviar el programa y sus recordatorios, el newsletter de BríoSoma, que incluye un beneficio de primera compra, y para definir y contactar a los ganadores; a ellos se les piden además los datos de envío del premio. No se usan para armar perfiles ni para publicidad personalizada, y no se ceden a terceros, salvo a los proveedores que prestan el servicio (envío de mails, mensajería de Instagram y Facebook, y alojamiento de la planilla de registro). Plazos. El cierre del programa es el último día para hacer el chequeo final: el 7 de marzo de 2027 para 21 noches de verano. A los 90 días del cierre se borran la planilla de registro (mail, programa, origen, código y horas de inscripción y del chequeo) y el mail, el código y la etiqueta del programa guardados en el contacto de la herramienta de mensajería; el contacto en sí se conserva, porque puede haber escrito por otros temas, y los mensajes de la conversación quedan en Instagram o Facebook según sus propias reglas. El mail del newsletter, junto con el último programa elegido, se guarda mientras la persona siga suscripta; se puede dar de baja en cualquier momento desde el enlace de cada mail y, si pide que se borre, se elimina. Los datos de envío de los ganadores se guardan hasta 90 días después de la entrega del premio. Se puede pedir el acceso, la rectificación o la supresión de los datos escribiendo a info@briosoma.com.ar, según la Ley 25.326 de Protección de Datos Personales. La Agencia de Acceso a la Información Pública, órgano de control de esa ley, atiende las denuncias y reclamos por su incumplimiento.</li>\n<li><strong>Salud.</strong> El programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada.</li>\n<li><strong>Aceptación.</strong> Participar implica aceptar estas bases. El organizador puede modificarlas por causas justificadas, informándolo en esta misma página.</li>\n</ol>"};
     var dibujarBases = function () {
       var slot = document.getElementById('bs-native-slot');
       if (!slot || slot.querySelector('ol') || !BASES[mb[1]]) return;
@@ -5240,6 +5239,7 @@ return Component; } });
     '.bsp-btn[disabled]{opacity:.6;cursor:default}' +
     '.bsp-btn-sm{display:inline-block;width:auto;background:#8FA856;padding:10px 16px;font-size:15px}' +
     '.bsp-err{color:#B3261E;font-size:14.5px;margin:8px 0 0;min-height:1em}' +
+    '.bsp-reconoce{font-size:14.5px;margin:12px 0 4px}' +
     '.bsp-hp{display:none!important}' +
     '.bsp-r{background:var(--crema);border-radius:14px;padding:18px;margin-top:4px}' +
     '.bsp-tag{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:6px}' +
@@ -5281,6 +5281,7 @@ return Component; } });
   }
   function lsGet(k) { try { return localStorage.getItem(LS + k) || ''; } catch (e) { return ''; } }
   function lsSet(k, v) { try { localStorage.setItem(LS + k, v); } catch (e) {} }
+  var CODIGO_OK = /^[a-f0-9]{40}$/;
   function emailValido(v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) && v.length <= 120; }
 
   function enviar(datos) {
@@ -5293,13 +5294,6 @@ return Component; } });
       .then(function (r) { return r.json(); })
       .catch(function () { return {ok: false, error: 'red'}; });
   }
-  function avisarClic(prod) {
-    var d = JSON.stringify({accion: 'clic', programa: KEY, email: lsGet('email'), producto: prod});
-    if (PRUEBA) return;
-    try {
-      if (navigator.sendBeacon && ENDPOINT.indexOf('__') !== 0) navigator.sendBeacon(ENDPOINT, d);
-    } catch (e) {}
-  }
 
   function htmlProd(key) {
     var p = PROD[key];
@@ -5310,28 +5304,19 @@ return Component; } });
       '<span class="bsp-cp-tag">' + esc(p.tag) + '</span>' +
       '<span class="bsp-btn bsp-btn-sm">' + esc(p.btn) + ' →</span></span></a>';
   }
-  function engancharProd(raiz) {
-    var cards = raiz.querySelectorAll('.bsp-card-prod');
-    for (var i = 0; i < cards.length; i++) {
-      cards[i].addEventListener('click', function () { avisarClic(this.getAttribute('data-prod')); });
-    }
-  }
+  /* BORRADOR 13/1: sin registro de clics en la tarjeta de producto (no hay puntaje de potencial cliente). */
 
   var LEGAL = '<p class="bsp-legal">Este programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Si dormís mal de forma sostenida, consultá. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada. <a href="' + URL_BASES + '">Bases y condiciones</a>.</p>';
 
   /* ---------- Página del programa ---------- */
   function paginaPrograma(raiz) {
-    /* Inscripción: el botón de ManyChat trae ?e=<email>&i=<interes>. Se registra una sola vez por navegador. */
-    var e = E_URL;
-    var interes = I_URL;
-    if (emailValido(e)) {
-      lsSet('email', e);
-      if (lsGet('inscripto') !== e) {
-        enviar({accion: 'inscripcion', programa: KEY, email: e,
-          interes: /^(dia|noche|ambos)$/.test(interes) ? interes : '',
-          origen: UTM})
-          .then(function (r) { if (r && r.ok) lsSet('inscripto', e); });
-      }
+    /* BORRADOR 13/1: la inscripción la hace ManyChat directo con el Apps Script (pedido externo con clave).
+       El botón del DM trae solo ?c=<código al azar>, sin mail. La página guarda el código en este navegador
+       para reconocer a la persona en el chequeo final, y limpia la dirección. Un ?e= o ?i= viejo se ignora. */
+    var q = QS; /* leída al cargar, antes de limpiar la dirección */
+    var cod = (q.get('c') || '').trim().toLowerCase();
+    if (CODIGO_OK.test(cod)) lsSet('codigo', cod);
+    if (q.has('c') || q.has('e') || q.has('i')) {
     }
 
     var ahora = ahoraReal();
@@ -5382,7 +5367,6 @@ return Component; } });
       });
     }
     contar();
-    engancharProd(raiz);
   }
 
   /* ---------- Chequeo final ---------- */
@@ -5390,6 +5374,7 @@ return Component; } });
     email: 'Revisá tu email: parece que tiene un error.',
     bases: 'Para participar tenés que aceptar las bases.',
     respuestas: 'Falta responder alguna pregunta.',
+    codigo: 'No encontramos tu inscripción con ese link. Escribí el mail con el que te inscribiste.',
     no_abierto: 'El chequeo final todavía no se abrió.',
     cerrado: 'El chequeo final ya cerró.'
   };
@@ -5400,19 +5385,20 @@ return Component; } });
         return '<label class="bsp-op"><input type="radio" name="bsp-p' + i + '" value="' + j + '"><span class="bsp-box"></span><span>' + esc(op) + '</span></label>';
       }).join('') + '</div>';
     }).join('');
-    var p5 = '<div class="bsp-preg"><p>5. ¿Qué te gustaría seguir trabajando?</p>' +
-      [['dia', 'Arrancar el día'], ['noche', 'La noche'], ['ambos', 'Las dos cosas']].map(function (o) {
-        return '<label class="bsp-op"><input type="radio" name="bsp-p4" value="' + o[0] + '"><span class="bsp-box"></span><span>' + o[1] + '</span></label>';
-      }).join('') + '</div>';
-    return '<div class="bsp-card" id="bsp-form">' + pregs + p5 +
-      '<input class="bsp-email" type="email" placeholder="El mail con el que te inscribiste" aria-label="Tu email" autocomplete="email" value="' + esc(lsGet('email')) + '">' +
+    /* BORRADOR 13/1: sin la pregunta 5 de interés (día, noche, ambos). */
+    return '<div class="bsp-card" id="bsp-form">' + pregs +
+      (lsGet('codigo')
+        ? '<p class="bsp-reconoce">Te reconocemos por el link de tu programa. <a href="#" class="bsp-usar-mail">¿Te inscribiste con otro mail?</a></p>'
+        : '') +
+      '<input class="bsp-email" type="email" placeholder="El mail con el que te inscribiste" aria-label="Tu email" autocomplete="email"' +
+      (lsGet('codigo') ? ' style="display:none"' : '') + '>' +
       '<div class="bsp-hp"><label>No completar este campo<input type="text" class="bsp-hpi" tabindex="-1" autocomplete="off"></label></div>' +
       '<label class="bsp-acepta"><input type="checkbox" class="bsp-ok"><span class="bsp-box"></span><span>Acepto las <a href="' + URL_BASES + '" target="_blank" rel="noopener">bases y condiciones</a> de ' + esc(c.nombre) + ' y la suscripción al newsletter de BríoSoma, del que me puedo dar de baja cuando quiera.</span></label>' +
       '<button type="button" class="bsp-btn bsp-enviar">Ver mi resultado</button>' +
       '<p class="bsp-err" role="alert"></p></div>';
   }
 
-  function htmlResultado(resp, puntos, interes) {
+  function htmlResultado(resp, puntos) {
     var total = puntos[0] + puntos[1] + puntos[2] + puntos[3];
     var r = c.res[total <= 3 ? 0 : (total <= 6 ? 1 : 2)];
     var idx = [];
@@ -5428,7 +5414,7 @@ return Component; } });
         (resp.repetido ? '<br><span style="opacity:.85">Ya tenías un chequeo final registrado con este mail: vale el primero.</span>' : '')
       : '<strong>No pudimos registrar tu chequeo.</strong> Tu resultado ya lo ves, pero para participar volvé a intentarlo en unos minutos. ' +
         '<button type="button" class="bsp-btn bsp-btn-sm bsp-reintentar" style="margin-top:8px">Reintentar</button>';
-    var prodKey = interes === 'dia' ? 'focus' : (interes === 'ambos' ? 'protocolo' : 'noctis');
+    var prodKey = c.prodKey; /* BORRADOR 13/1: el mismo producto para todos (el del programa) */
     return '<div id="bsp-resultado"><div class="bsp-r"><span class="bsp-tag">Tu resultado</span>' +
       '<h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p>' +
       '<ul class="bsp-tips">' + tips + '</ul>' +
@@ -5448,53 +5434,60 @@ return Component; } });
       cuerpo = htmlForm();
     }
     raiz.innerHTML = '<div class="bsp-hero"><span class="bsp-eyebrow">' + esc(c.nombre) + ' · Chequeo final · 1 minuto</span>' +
-      '<h1>¿Qué te dejaron estas 21 noches?</h1><p class="bsp-lead">Cinco preguntas para ver qué hábitos te quedaron y en cuál conviene seguir.</p>' + cuerpo + '</div>' + LEGAL;
+      '<h1>¿Qué te dejaron estas 21 noches?</h1><p class="bsp-lead">Cuatro preguntas para ver qué hábitos te quedaron y en cuál conviene seguir.</p>' + cuerpo + '</div>' + LEGAL;
 
     var form = raiz.querySelector('#bsp-form');
     if (!form) return;
     var btn = form.querySelector('.bsp-enviar');
     var err = form.querySelector('.bsp-err');
+    var inMail = form.querySelector('.bsp-email');
+    function pedirMail() {
+      lsSet('codigo', '');
+      var p = form.querySelector('.bsp-reconoce'); if (p) p.parentNode.removeChild(p);
+      inMail.style.display = '';
+    }
+    var usar = form.querySelector('.bsp-usar-mail');
+    if (usar) usar.addEventListener('click', function (ev) { ev.preventDefault(); pedirMail(); });
 
-    function mostrar(resp, datos, puntos, interes) {
+    function mostrar(resp, datos, puntos) {
       var box = document.createElement('div');
-      box.innerHTML = htmlResultado(resp, puntos, interes);
+      box.innerHTML = htmlResultado(resp, puntos);
       var res = box.firstChild;
       var viejo = raiz.querySelector('#bsp-form') || raiz.querySelector('#bsp-resultado');
       viejo.parentNode.replaceChild(res, viejo);
-      engancharProd(res);
       var re = res.querySelector('.bsp-reintentar');
       if (re) re.addEventListener('click', function () {
         re.disabled = true; re.textContent = 'Registrando…';
-        enviar(datos).then(function (r2) { mostrar(r2, datos, puntos, interes); });
+        enviar(datos).then(function (r2) { mostrar(r2, datos, puntos); });
       });
       res.scrollIntoView && res.scrollIntoView({behavior: 'smooth', block: 'start'});
     }
 
     btn.addEventListener('click', function () {
       err.textContent = '';
-      var puntos = [], interes = '';
+      var puntos = [];
       for (var i = 0; i < 4; i++) {
         var sel = form.querySelector('input[name="bsp-p' + i + '"]:checked');
         if (!sel) { err.textContent = MSG.respuestas; return; }
         puntos.push(Number(sel.value));
       }
-      var s5 = form.querySelector('input[name="bsp-p4"]:checked');
-      if (!s5) { err.textContent = MSG.respuestas; return; }
-      interes = s5.value;
-      var email = form.querySelector('.bsp-email').value.trim().toLowerCase();
-      if (!emailValido(email)) { err.textContent = MSG.email; return; }
+      var codigo = lsGet('codigo');
+      var email = inMail.value.trim().toLowerCase();
+      if (!CODIGO_OK.test(codigo) && !emailValido(email)) { err.textContent = MSG.email; return; }
       if (!form.querySelector('.bsp-ok').checked) { err.textContent = MSG.bases; return; }
-      var datos = {accion: 'cierre', programa: KEY, email: email, respuestas: puntos, interes: interes,
-        acepta: true, hp: form.querySelector('.bsp-hpi').value};
+      /* BORRADOR 13/1: las respuestas no se mandan; el resultado se calcula y se muestra acá.
+         Se identifica con el código guardado en este navegador o, si no hay, con el mail escrito. */
+      var datos = {accion: 'cierre', programa: KEY, acepta: true, hp: form.querySelector('.bsp-hpi').value};
+      if (CODIGO_OK.test(codigo)) datos.codigo = codigo; else datos.email = email;
       btn.disabled = true; btn.textContent = 'Registrando…';
       enviar(datos).then(function (resp) {
         if (resp && !resp.ok && MSG[resp.error]) {
           err.textContent = MSG[resp.error];
+          if (resp.error === 'codigo') pedirMail();
           btn.disabled = false; btn.textContent = 'Ver mi resultado';
           return;
         }
-        lsSet('email', email);
-        mostrar(resp, datos, puntos, interes);
+        mostrar(resp, datos, puntos);
       });
     });
   }
