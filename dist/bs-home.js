@@ -287,7 +287,18 @@
       if (window.fbq && META[name]) {
         var safe = {}; /* nunca respuestas ni resultados de chequeos a Meta */
         if (params.origen) safe.content_name = params.origen;
-        if (META[name] === 'Lead' || META[name] === 'Contact') fbq('track', META[name], safe);
+        if (META[name] === 'Lead') {
+          /* Lead: solo el origen (chequeo_<id> o newsletter), nunca resultado, índice ni producto.
+             Un solo Lead por visita: marca en sessionStorage, sin el mail. */
+          var o = String(params.origen || '');
+          safe = { content_name: /^pie\b/.test(o) || !o ? 'newsletter' : 'chequeo_' + o };
+          var ya = false;
+          try { ya = sessionStorage.getItem('bs_lead_visita') === '1'; } catch (e) {}
+          if (!ya) {
+            fbq('track', 'Lead', safe);
+            try { sessionStorage.setItem('bs_lead_visita', '1'); } catch (e) {}
+          }
+        } else if (META[name] === 'Contact') fbq('track', META[name], safe);
         else fbq('trackCustom', META[name], safe);
       }
     } catch (e) {}
