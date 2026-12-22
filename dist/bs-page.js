@@ -5039,6 +5039,7 @@ return Component; } });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 
+/* BORRADOR 13/1 (22/12/2026): NO publicar. Fechas de 21 noches corridas al 13/1; ver comentarios 'BORRADOR 13/1'. */
 /* BríoSoma · Programas de 21 días (ene a mar 2027). Versión web nueva (tema Ipanema).
    Solo actúa en /programa-<slug>/ y /programa-<slug>-cierre/ (noches, mananas, ritmo).
    Viene de briosoma-programas.js (7/12/2026). En la web nueva va dentro del paquete bs-page.js / bs-blog.js:
@@ -5053,9 +5054,9 @@ return Component; } });
      porque el servidor es el que valida la inscripción y el cierre. ===== */
   var FECHAS = {
     noches: {
-      cierreAbre: '2027-01-27T10:00:00-03:00',   /* abre el chequeo final (y cuenta para el premio) */
-      cierreHasta: '2027-02-28T23:59:59-03:00',  /* cierra el chequeo final */
-      siguiente: '2027-02-03'                    /* arranca el programa que sigue (21 mañanas) */
+      cierreAbre: '2027-02-03T10:00:00-03:00',   /* abre el chequeo final (y cuenta para el premio) */
+      cierreHasta: '2027-03-07T23:59:59-03:00',  /* cierra el chequeo final */
+      siguiente: '2027-02-10'                    /* arranca el programa que sigue (21 mañanas) */
     }
   };
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw7tFxyEnuH75ROahfP1KPt0Jeq2XixcNJKTdfrnXZiIZGM-tGFzYPjnGu1oa7i29ecuQ/exec';
@@ -5096,7 +5097,7 @@ return Component; } });
      todavía no existe (404), se muestra esta copia para revisar el diseño. */
   if (mb) {
     if (!PRUEBA) return;
-    var BASES = {noches: "<h2>Bases y condiciones · 21 noches de verano</h2>\n<ol>\n<li><strong>Organizador.</strong> Briosoma S.R.L., con domicilio en Nicaragua 4817, Ciudad Autónoma de Buenos Aires. Contacto: info@briosoma.com.ar.</li>\n<li><strong>Vigencia.</strong> El programa se puede pedir desde el 6 de enero de 2027 a las 9:00 hasta el 31 de enero de 2027 a las 23:59, hora de Argentina.</li>\n<li><strong>Participación.</strong> Es gratuita y sin obligación de compra. Pueden participar personas mayores de 18 años con domicilio en la República Argentina.</li>\n<li><strong>Cómo participar.</strong> Hay que pedir el programa por mensaje en Instagram o en Facebook, dejar un mail válido y aceptar la suscripción al newsletter de BríoSoma, de la que se puede dar de baja en cualquier momento.</li>\n<li><strong>Premio.</strong> Un frasco de NOCTIS para cada una de las tres primeras personas que completen el chequeo final desde el 27 de enero de 2027 a las 10:00, según el registro horario del servidor, habiendo pedido el programa antes de esa hora. No hay sorteo. Un premio por persona y por mail.</li>\n<li><strong>Ganadores.</strong> Se notifican por mail hasta el 1 de febrero de 2027 y tienen 7 días para responder con sus datos de envío. El envío no tiene cargo. Si un ganador no responde en ese plazo, el premio pasa a la siguiente persona del registro.</li>\n<li><strong>Datos personales.</strong> Los datos se usan solo para enviar el programa, el newsletter y el premio, según la Ley 25.326 de Protección de Datos Personales. Se puede pedir su acceso, rectificación o supresión escribiendo a info@briosoma.com.ar.</li>\n<li><strong>Salud.</strong> El programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada.</li>\n<li><strong>Aceptación.</strong> Participar implica aceptar estas bases. El organizador puede modificarlas por causas justificadas, informándolo en esta misma página.</li>\n</ol>"};
+    var BASES = {noches: "<h2>Bases y condiciones · 21 noches de verano</h2>\n<ol>\n<li><strong>Organizador.</strong> Briosoma S.R.L., con domicilio en Nicaragua 4817, Ciudad Autónoma de Buenos Aires. Contacto: info@briosoma.com.ar.</li>\n<li><strong>Vigencia.</strong> El programa se puede pedir desde el 13 de enero de 2027 a las 9:00 hasta el 7 de febrero de 2027 a las 23:59, hora de Argentina.</li>\n<li><strong>Participación.</strong> Es gratuita y sin obligación de compra. Pueden participar personas mayores de 18 años con domicilio en la República Argentina.</li>\n<li><strong>Cómo participar.</strong> Hay que pedir el programa por mensaje en Instagram o en Facebook, dejar un mail válido y aceptar la suscripción al newsletter de BríoSoma, de la que se puede dar de baja en cualquier momento.</li>\n<li><strong>Premio.</strong> Un frasco de NOCTIS para cada una de las tres primeras personas que completen el chequeo final desde el 3 de febrero de 2027 a las 10:00, según el registro horario del servidor, habiendo pedido el programa antes de esa hora. No hay sorteo. Un premio por persona y por mail.</li>\n<li><strong>Ganadores.</strong> Se notifican por mail hasta el 8 de febrero de 2027 y tienen 7 días para responder con sus datos de envío. El envío no tiene cargo. Si un ganador no responde en ese plazo, el premio pasa a la siguiente persona del registro.</li>\n<li><strong>Datos personales.</strong> <mark>[PENDIENTE: texto a definir con la web y la Privacidad nueva; no cerrar]</mark> Los datos se usan solo para enviar el programa, el newsletter y el premio, según la Ley 25.326 de Protección de Datos Personales. Se puede pedir su acceso, rectificación o supresión escribiendo a info@briosoma.com.ar.</li>\n<li><strong>Salud.</strong> El programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada.</li>\n<li><strong>Aceptación.</strong> Participar implica aceptar estas bases. El organizador puede modificarlas por causas justificadas, informándolo en esta misma página.</li>\n</ol>"};
     var dibujarBases = function () {
       var slot = document.getElementById('bs-native-slot');
       if (!slot || slot.querySelector('ol') || !BASES[mb[1]]) return;
