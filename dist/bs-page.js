@@ -5039,4 +5039,489 @@ return Component; } });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 
+/* BríoSoma · Programas de 21 días (ene a mar 2027). Versión web nueva (tema Ipanema).
+   Solo actúa en /programa-<slug>/ y /programa-<slug>-cierre/ (noches, mananas, ritmo).
+   Viene de briosoma-programas.js (7/12/2026). En la web nueva va dentro del paquete bs-page.js / bs-blog.js:
+   la página oculta cae en el marco genérico (encabezado y pie nuevos) y este script dibuja el programa.
+   ENDPOINT: aplicación web "Programas 21 días 2027" (Apps Script de la cuenta de BríoSoma).
+
+   MODO PRUEBA: agregá ?bsp_prueba=1 a la URL (queda activo en esa pestaña). No manda nada al servidor,
+   dibuja el programa aunque la página siga oculta y muestra un aviso arriba. ?bsp_ahora=2027-01-28T10:00
+   simula otra fecha y hora (solo en modo prueba). ?bsp_prueba=0 lo apaga. */
+(function () {
+  /* ===== FECHAS: cambiar solo acá (hora Argentina). Tienen que coincidir con PROGRAMAS en Code-programas.gs,
+     porque el servidor es el que valida la inscripción y el cierre. ===== */
+  var FECHAS = {
+    noches: {
+      cierreAbre: '2027-01-27T10:00:00-03:00',   /* abre el chequeo final (y cuenta para el premio) */
+      cierreHasta: '2027-02-28T23:59:59-03:00',  /* cierra el chequeo final */
+      siguiente: '2027-02-03'                    /* arranca el programa que sigue (21 mañanas) */
+    }
+  };
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw7tFxyEnuH75ROahfP1KPt0Jeq2XixcNJKTdfrnXZiIZGM-tGFzYPjnGu1oa7i29ecuQ/exec';
+
+  /* En toda la tienda: ocultar los links que Tiendanube agrega solo al menú y al pie */
+  var oc = document.createElement('style');
+  oc.id = 'bsp-oculta-menu';
+  oc.textContent =
+    'li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]):not(.bsp li){display:none!important}' +
+    'a.nav-list-link[href*="/programa-"],a.nav-list-link[href*="/bases-21-"],' +
+    'a.footer-menu-link[href*="/programa-"],a.footer-menu-link[href*="/bases-21-"]{display:none!important}';
+  (document.head || document.documentElement).appendChild(oc);
+
+  var mb = location.pathname.match(/^\/bases-21-(noches|mananas|ritmo)\/?$/);
+  var m = location.pathname.match(/^\/programa-(noches|mananas|ritmo)(-cierre)?\/?$/);
+  if (!m && !mb) return;
+
+  /* Modo prueba (ver arriba) */
+  var QS = new URLSearchParams(location.search);
+  var PRUEBA = false;
+  try {
+    if (QS.get('bsp_prueba') === '1') sessionStorage.setItem('bsp_prueba', '1');
+    if (QS.get('bsp_prueba') === '0') sessionStorage.removeItem('bsp_prueba');
+    if (QS.get('bsp_ahora')) sessionStorage.setItem('bsp_ahora', QS.get('bsp_ahora'));
+    PRUEBA = sessionStorage.getItem('bsp_prueba') === '1';
+  } catch (e) { PRUEBA = QS.get('bsp_prueba') === '1'; }
+  function ahoraReal() {
+    if (PRUEBA) { try { var a = sessionStorage.getItem('bsp_ahora'); if (a) { var d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(a) ? a : a + '-03:00'); if (!isNaN(d)) return d; } } catch (e) {} }
+    return new Date();
+  }
+
+  /* El mail que trae el botón de ManyChat (?e=) se saca de la URL lo antes posible. */
+  var E_URL = (QS.get('e') || '').trim().toLowerCase(), I_URL = (QS.get('i') || '').toLowerCase();
+  var UTM = (QS.get('utm_source') || 'directo') + '/' + (QS.get('utm_content') || '');
+  if (m && !m[2] && QS.get('e') !== null && history.replaceState) history.replaceState(null, '', '/programa-' + m[1] + '/');
+
+  /* Bases: la página real (oculta hasta el lanzamiento) tiene el texto. Solo en modo prueba, si la página
+     todavía no existe (404), se muestra esta copia para revisar el diseño. */
+  if (mb) {
+    if (!PRUEBA) return;
+    var BASES = {noches: "<h2>Bases y condiciones · 21 noches de verano</h2>\n<ol>\n<li><strong>Organizador.</strong> Briosoma S.R.L., con domicilio en Nicaragua 4817, Ciudad Autónoma de Buenos Aires. Contacto: info@briosoma.com.ar.</li>\n<li><strong>Vigencia.</strong> El programa se puede pedir desde el 6 de enero de 2027 a las 9:00 hasta el 31 de enero de 2027 a las 23:59, hora de Argentina.</li>\n<li><strong>Participación.</strong> Es gratuita y sin obligación de compra. Pueden participar personas mayores de 18 años con domicilio en la República Argentina.</li>\n<li><strong>Cómo participar.</strong> Hay que pedir el programa por mensaje en Instagram o en Facebook, dejar un mail válido y aceptar la suscripción al newsletter de BríoSoma, de la que se puede dar de baja en cualquier momento.</li>\n<li><strong>Premio.</strong> Un frasco de NOCTIS para cada una de las tres primeras personas que completen el chequeo final desde el 27 de enero de 2027 a las 10:00, según el registro horario del servidor, habiendo pedido el programa antes de esa hora. No hay sorteo. Un premio por persona y por mail.</li>\n<li><strong>Ganadores.</strong> Se notifican por mail hasta el 1 de febrero de 2027 y tienen 7 días para responder con sus datos de envío. El envío no tiene cargo. Si un ganador no responde en ese plazo, el premio pasa a la siguiente persona del registro.</li>\n<li><strong>Datos personales.</strong> Los datos se usan solo para enviar el programa, el newsletter y el premio, según la Ley 25.326 de Protección de Datos Personales. Se puede pedir su acceso, rectificación o supresión escribiendo a info@briosoma.com.ar.</li>\n<li><strong>Salud.</strong> El programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada.</li>\n<li><strong>Aceptación.</strong> Participar implica aceptar estas bases. El organizador puede modificarlas por causas justificadas, informándolo en esta misma página.</li>\n</ol>"};
+    var dibujarBases = function () {
+      var slot = document.getElementById('bs-native-slot');
+      if (!slot || slot.querySelector('ol') || !BASES[mb[1]]) return;
+      slot.innerHTML = '<p style="background:#A86344;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px">Modo prueba: copia de las bases para revisar. La página real se publica el día del lanzamiento.</p>' + BASES[mb[1]];
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dibujarBases); else dibujarBases();
+    return;
+  }
+  var KEY = m[1];
+  var ES_CIERRE = !!m[2];
+
+  var URL_FOCUS = '/productos/briosoma-focus-suplemento-concentracion/';
+  var URL_NOCTIS = '/productos/briosoma-noctis/';
+  var URL_PROTOCOLO = '/productos/protocolo-circadiano/';
+  var URL_BLOG = '/blog/';
+  var PROD = {
+    focus: {nombre: 'FOCUS · para el día', url: URL_FOCUS, clase: '',
+      img: 'https://acdn-us.mitiendanube.com/stores/006/489/242/products/1000267970-59f13e1c596650470517614329014064-640-0.webp',
+      desc: 'Centella asiática, Ginseng, Ginkgo biloba y Melena de León, con vitaminas B6 y B12. Aporta sustratos y cofactores para las vías vinculadas a la función cognitiva.',
+      tag: '1 porción (2 cápsulas) en la primera mitad del día · Sin cafeína', btn: 'Conocer FOCUS'},
+    noctis: {nombre: 'NOCTIS · para la noche', url: URL_NOCTIS, clase: ' noc',
+      img: 'https://acdn-us.mitiendanube.com/stores/006/489/242/products/3d-2500-de-altura-53c2c55b0a31dc960417771473940833-480-0.webp',
+      desc: 'Magnesio, L-triptófano, L-teanina, melisa, zinc y B6: nutrientes que el organismo utiliza para restaurar su propio ciclo de descanso.',
+      tag: '1 porción (2 cápsulas) 45 a 60 minutos antes de dormir · Sin melatonina', btn: 'Conocer NOCTIS'},
+    protocolo: {nombre: 'Protocolo Circadiano', url: URL_PROTOCOLO, clase: ' pro',
+      img: 'https://acdn-us.mitiendanube.com/stores/006/489/242/products/coloca_el_titulo___protocolo_circadiano_202605032105-jpeg_2k_202608071759-c141697cfee3a806c617861364897252-640-0.webp',
+      desc: 'FOCUS a la mañana y NOCTIS a la noche, pensados para los dos momentos del mismo ciclo. La forma más conveniente de llevarte los dos.',
+      tag: 'FOCUS + NOCTIS · Envío a todo el país', btn: 'Ver el Protocolo'}
+  };
+
+  /* ---------- Programas ----------
+     Las fechas tienen que coincidir con PROGRAMAS en Code-programas.gs: el servidor es el que manda. */
+  var P = {
+    noches: {
+      nombre: '21 noches de verano',
+      eyebrow: 'Programa gratis · 21 días',
+      bajada: 'En vacaciones, sin alarma, el reloj interno se corre un poco cada día. Este programa lo vuelve a poner en hora con un hábito por día. Si un día se te pasa, retomá al siguiente: no se pierde nada.',
+      premio: 'Los tres primeros en completar el chequeo final se llevan un NOCTIS.',
+      pdf: '', blog: '', blogTxt: 'Leé el artículo sobre cronotipo y vacaciones',
+      prodTxt: 'Para tus noches de todos los días',
+      prodKey: 'noctis',
+      siguiente: 'El {siguiente} arranca 21 mañanas, para empezar el día sin depender del café.',
+      semanas: [
+        {titulo: 'Semana 1 · Luz y horario', sub: 'Poner el reloj en hora', h: [
+          ['Elegí tu hora de despertar y respetala, con una hora de margen.', 'Es el ancla del reloj interno.'],
+          ['Diez minutos de luz al aire libre antes del mediodía.', 'La luz de la mañana pone en hora el reloj central.'],
+          ['Si dormís siesta, que sea de 20 a 30 minutos y antes de las 16.', 'Una siesta larga y tardía le resta sueño a la noche.'],
+          ['Cená dos a tres horas antes de acostarte.', 'La digestión pesada sube la temperatura del cuerpo.'],
+          ['Último café antes de las 14.', 'La cafeína sigue activa varias horas después.'],
+          ['Desde una hora antes de dormir, luces cálidas y bajas.', 'La luz fuerte de noche retrasa la melatonina.'],
+          ['Anotá a qué hora te despertaste cada día de la semana.', 'Ver el patrón ayuda a sostenerlo.']]},
+        {titulo: 'Semana 2 · Temperatura y ambiente', sub: 'Preparar el cuerpo y el dormitorio', h: [
+          ['Ducha tibia entre 60 y 90 minutos antes de acostarte.', 'Lleva la sangre a la piel y ayuda a bajar la temperatura central.'],
+          ['Persiana baja al sol durante el día y ventilá al atardecer.', 'El dormitorio llega más fresco a la noche.'],
+          ['Ventilador encendido un rato antes de acostarte.', 'Dormirse es más fácil cuando el cuarto ya está fresco.'],
+          ['Sábanas de telas frescas, como algodón y lino.', 'Telas que dejan pasar el calor.'],
+          ['Oscuridad total: cortinas y luces de los aparatos tapadas.', 'Hasta una luz chica llega a los ojos cerrados.'],
+          ['Agua repartida durante el día, y poca en la última hora.', 'Menos despertares para ir al baño.'],
+          ['Repasá qué cambió en tu dormitorio esta semana.', 'Lo que funcionó se queda.']]},
+        {titulo: 'Semana 3 · Cabeza y pantallas', sub: 'Apagar la noche', h: [
+          ['Celular cargando fuera del dormitorio.', 'Lo que no está a mano no se mira.'],
+          ['Libro de papel en la última media hora.', 'Ocupa la cabeza sin luz de pantalla.'],
+          ['Anotá en un papel lo pendiente de mañana.', 'Lo escrito deja de dar vueltas.'],
+          ['Última copa al menos tres horas antes de dormir.', 'La segunda mitad de la noche no se fragmenta.'],
+          ['Cinco minutos de respiración lenta, con la exhalación más larga que la inhalación.', 'Ayuda a bajar el ritmo antes de dormir.'],
+          ['Si no te dormís en unos 20 minutos, levantate y hacé algo tranquilo con luz baja.', 'La cama queda asociada a dormir.'],
+          ['Hacé el chequeo final.', 'Para ver qué hábitos te quedaron.']]}
+      ],
+      preguntas: [
+        ['¿Cuántos de los 21 días hiciste el hábito del día?', ['Menos de 8', 'Entre 8 y 14', '15 o más']],
+        ['¿Te estás despertando a una hora pareja?', ['Casi nunca', 'A veces', 'Casi siempre']],
+        ['¿Cuánto tardás en dormirte, en general?', ['Más de 30 minutos', 'Entre 15 y 30', 'Menos de 15']],
+        ['¿Cómo te despertás la mayoría de los días?', ['Cansado', 'Regular', 'Descansado']]
+      ],
+      /* Hábitos (índice 1 a 21) que se recomiendan cuando la pregunta 2, 3 y 4 da 0 o 1 punto */
+      recoPorPregunta: {1: [1, 2], 2: [8, 15, 19], 3: [12, 17, 3]},
+      res: [
+        ['Tus noches piden más constancia', 'No hace falta hacer todo. Volvé a la semana 1 y sostené la hora de despertar: el resto se ordena desde ahí.'],
+        ['Vas bien, con ajustes', 'Ya tenés una base. Elegí uno de los hábitos de abajo y dale una semana más.'],
+        ['Tus noches tienen con qué sostenerse', 'Los hábitos que armaste son los que te van a acompañar cuando vuelva la rutina. Cuidalos en marzo.']]
+    }
+    /* mananas: {...} y ritmo: {...} se completan en febrero y marzo con la misma estructura */
+  };
+
+  var c = P[KEY];
+  if (!c || !FECHAS[KEY]) return;
+  /* Textos de fecha armados desde FECHAS, para que nunca queden distintos */
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function partesAR(iso) { /* fecha y hora en Argentina (UTC-3, sin horario de verano) */
+    var d = new Date(new Date(iso.length === 10 ? iso + 'T12:00:00-03:00' : iso).getTime() - 3 * 3600e3);
+    return {dia: DIAS[d.getUTCDay()], n: d.getUTCDate(), mes: MESES[d.getUTCMonth()],
+      hora: ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2)};
+  }
+  var F = FECHAS[KEY], pa = partesAR(F.cierreAbre), ps = F.siguiente ? partesAR(F.siguiente) : null;
+  c.cierreAbre = F.cierreAbre;
+  c.cierreHasta = F.cierreHasta;
+  c.cierreAbreTxt = 'el ' + pa.dia + ' ' + pa.n + ' de ' + pa.mes + ' a las ' + pa.hora;
+  c.siguiente = ps ? c.siguiente.replace('{siguiente}', ps.dia + ' ' + ps.n + ' de ' + ps.mes) : '';
+  var URL_BASES = '/bases-21-' + KEY + '/';
+  var URL_PROG = '/programa-' + KEY + '/';
+  var URL_CIERRE = '/programa-' + KEY + '-cierre/';
+  var LS = 'bsp_' + KEY + '_';
+
+  var CSS = '.bsp{--bosque:#17382C;--salvia:#59725C;--salvia-cl:#8DA688;--terra:#A86344;--crema:#F8F7DE;--texto:#36454F;--indigo:#5E5A8B;--noche:#37644D;color:var(--texto);font-size:17px;line-height:1.6;max-width:680px;margin:0 auto;padding:0 0 40px}' +
+    '.bsp *{box-sizing:border-box}' +
+    '.bsp h1,.bsp h2,.bsp h3{font-family:Lora,Georgia,serif;color:var(--bosque);line-height:1.25;margin:0 0 .5em}' +
+    '.bsp h1{font-size:30px}.bsp h2{font-size:24px}.bsp h3{font-size:21px}.bsp p{margin:0 0 1em}.bsp a{color:var(--salvia)}' +
+    '.bsp-hero{background:linear-gradient(160deg,var(--indigo),var(--noche));color:var(--crema);text-align:center;padding:40px 22px 30px;border-radius:0 0 22px 22px}' +
+    '.bsp-hero h1{color:var(--crema)}.bsp-hero a{color:var(--crema)}' +
+    '.bsp-eyebrow{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#E9B79F;margin:0 0 .6em}' +
+    '.bsp-lead{font-size:18px;max-width:540px;margin:0 auto 1.2em}' +
+    '.bsp-barra{background:rgba(248,247,222,.25);border-radius:99px;height:12px;max-width:420px;margin:6px auto 6px;overflow:hidden}' +
+    '.bsp-barra span{display:block;height:100%;background:var(--crema);border-radius:99px;transition:width .3s}' +
+    '.bsp-cuenta{font-size:14px;opacity:.9}' +
+    '.bsp-aviso{background:var(--terra);color:#fff;border-radius:12px;padding:12px 16px;margin:18px auto 0;max-width:540px;font-size:15.5px}' +
+    '.bsp-aviso a{color:#fff;font-weight:700}' +
+    '.bsp-sem{margin:28px 16px 0}' +
+    '.bsp-sem-sub{font-size:14px;color:var(--terra);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin:-6px 0 12px}' +
+    '.bsp-dia{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #E4E6DA;border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer}' +
+    '.bsp-dia.ok{border-color:var(--salvia-cl);background:#F6F8EF}' +
+    '.bsp-dia input,.bsp-acepta input,.bsp-op input{position:absolute;opacity:0;width:1px;height:1px}' +
+    '.bsp-box{flex:0 0 26px;height:26px;border:2px solid var(--salvia-cl);border-radius:8px;margin-top:2px;position:relative;background:#fff}' +
+    '.bsp input:checked+.bsp-box{background:var(--salvia);border-color:var(--salvia)}' +
+    '.bsp input:checked+.bsp-box::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}' +
+    '.bsp input:focus-visible+.bsp-box{outline:3px solid var(--terra);outline-offset:2px}' +
+    '.bsp-dia-n{font-size:12px;font-weight:700;color:var(--terra);letter-spacing:.08em;text-transform:uppercase;display:block}' +
+    '.bsp-dia-h{display:block;font-weight:600}' +
+    '.bsp-dia-p{display:block;font-size:14.5px;opacity:.85}' +
+    '.bsp-extra{margin:26px 16px 0;padding:18px;background:var(--crema);border-radius:14px;font-size:15.5px}' +
+    '.bsp-card{background:#fff;border:2px solid var(--salvia-cl);border-radius:16px;padding:20px;text-align:left;max-width:560px;margin:0 auto;box-shadow:0 6px 24px rgba(23,56,44,.10);color:var(--texto)}' +
+    '.bsp-card a{color:var(--salvia)}' +
+    '.bsp-preg{margin:0 0 16px}.bsp-preg p{font-weight:700;margin:0 0 8px}' +
+    '.bsp-op{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer;font-size:16px}' +
+    '.bsp-op .bsp-box{border-radius:50%}' +
+    '.bsp-op input:checked+.bsp-box::after{left:6px;top:6px;width:10px;height:10px;border:0;border-radius:50%;background:#fff;transform:none}' +
+    '.bsp-email{width:100%;padding:13px 15px;border-radius:10px;border:2px solid var(--salvia-cl);font-size:17px;margin:6px 0 10px;color:var(--texto)}' +
+    '.bsp-acepta{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer;margin:0 0 14px}' +
+    '.bsp-btn{display:block;width:100%;text-align:center;background:var(--bosque);color:#fff!important;font-weight:700;border-radius:10px;padding:14px;border:0;font-size:17px;cursor:pointer;text-decoration:none}' +
+    '.bsp-btn[disabled]{opacity:.6;cursor:default}' +
+    '.bsp-btn-sm{display:inline-block;width:auto;background:#8FA856;padding:10px 16px;font-size:15px}' +
+    '.bsp-err{color:#B3261E;font-size:14.5px;margin:8px 0 0;min-height:1em}' +
+    '.bsp-hp{display:none!important}' +
+    '.bsp-r{background:var(--crema);border-radius:14px;padding:18px;margin-top:4px}' +
+    '.bsp-tag{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:6px}' +
+    '.bsp-tips{list-style:none;padding:0;margin:0 0 14px}' +
+    '.bsp-tips li{padding:6px 0 6px 26px;position:relative}' +
+    '.bsp-tips li::before{content:"";position:absolute;left:4px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--salvia-cl)}' +
+    '.bsp-cont{background:var(--bosque);color:#fff;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15.5px}' +
+    '.bsp-reco{margin:26px 16px 0;padding:18px;border:1px solid #E4E6DA;border-radius:14px;background:#fff;font-size:15px}' +
+    '.bsp-card-prod{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--indigo);border-radius:16px;padding:14px;text-decoration:none!important;color:var(--texto)!important;box-shadow:0 2px 10px rgba(23,56,44,.08)}' +
+    '.bsp-card-prod.noc{border-color:#8FB59D}.bsp-card-prod.pro{border-color:var(--terra)}' +
+    '.bsp-card-prod img{width:96px;height:96px;flex:0 0 96px;object-fit:contain;border-radius:10px;background:var(--crema)}' +
+    '.bsp-cp-txt{display:flex;flex-direction:column;gap:4px;min-width:0}' +
+    '.bsp-cp-txt strong{font-family:Lora,Georgia,serif;font-size:18px;color:var(--indigo)}' +
+    '.bsp-card-prod.noc .bsp-cp-txt strong{color:var(--noche)}.bsp-card-prod.pro .bsp-cp-txt strong{color:var(--bosque)}' +
+    '.bsp-cp-desc{font-size:14.5px;line-height:1.45}.bsp-cp-tag{font-size:12px;color:#6B7280}' +
+    '.bsp-cp-txt .bsp-btn-sm{align-self:flex-start;margin-top:4px}' +
+    '.bsp-espera{text-align:center;font-size:18px}' +
+    '.bsp-legal{font-size:13px;opacity:.8;text-align:center;padding:18px 20px 0}' +
+    '.bsp-titulo-tema{display:none!important}' +
+    '@media (max-width:420px){.bsp-card-prod{align-items:flex-start;gap:12px;padding:12px}.bsp-card-prod img{width:72px;height:72px;flex-basis:72px}}' +
+    '@media (min-width:640px){.bsp h1{font-size:36px}}' +
+    '#bs-native-slot .bsp h1,#bs-native-slot .bsp h2,#bs-native-slot .bsp h3{color:#17382C!important;margin:0 0 .5em!important;line-height:1.25!important}' +
+    '#bs-native-slot .bsp h1{font-size:30px!important}#bs-native-slot .bsp h2{font-size:24px!important}#bs-native-slot .bsp h3{font-size:21px!important}' +
+    '#bs-native-slot .bsp .bsp-hero h1{color:#F8F7DE!important}' +
+    '#bs-native-slot .bsp a{color:#59725C}#bs-native-slot .bsp .bsp-hero a{color:#F8F7DE}#bs-native-slot .bsp .bsp-aviso a{color:#fff}' +
+    '#bs-native-slot .bsp a.bsp-card-prod,#bs-native-slot .bsp a.bsp-btn{text-decoration:none}' +
+    '#bs-native-slot .bsp p,#bs-native-slot .bsp li{font-size:inherit}' +
+    '#bs-native-slot .bsp .bsp-legal{font-size:13px}' +
+    '#bs-native-slot .bsp-card-prod img{border-radius:10px}' +
+    '#bs-native-slot{padding-top:0!important}' +
+    '.bsp-r,.bsp-hero .bsp-reco{color:#36454F;text-align:left}.bsp-r h3{color:#17382C}' +
+    '.bsp-prueba{background:#A86344;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}' +
+    '@media (min-width:640px){#bs-native-slot .bsp h1{font-size:36px!important}}';
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch];
+    });
+  }
+  function lsGet(k) { try { return localStorage.getItem(LS + k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { localStorage.setItem(LS + k, v); } catch (e) {} }
+  function emailValido(v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) && v.length <= 120; }
+
+  function enviar(datos) {
+    if (PRUEBA) {
+      if (window.console) console.info('[BríoSoma programas] modo prueba, no se envía:', datos);
+      return Promise.resolve({ok: true, prueba: true});
+    }
+    if (!ENDPOINT || ENDPOINT.indexOf('__') === 0) return Promise.resolve({ok: false, error: 'sin_endpoint'});
+    return fetch(ENDPOINT, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(datos)})
+      .then(function (r) { return r.json(); })
+      .catch(function () { return {ok: false, error: 'red'}; });
+  }
+  function avisarClic(prod) {
+    var d = JSON.stringify({accion: 'clic', programa: KEY, email: lsGet('email'), producto: prod});
+    if (PRUEBA) return;
+    try {
+      if (navigator.sendBeacon && ENDPOINT.indexOf('__') !== 0) navigator.sendBeacon(ENDPOINT, d);
+    } catch (e) {}
+  }
+
+  function htmlProd(key) {
+    var p = PROD[key];
+    return '<a class="bsp-card-prod' + p.clase + '" data-prod="' + key + '" href="' + esc(p.url) + '">' +
+      '<img src="' + esc(p.img) + '" alt="' + esc(p.nombre) + '">' +
+      '<span class="bsp-cp-txt"><strong>' + esc(p.nombre) + '</strong>' +
+      '<span class="bsp-cp-desc">' + esc(p.desc) + '</span>' +
+      '<span class="bsp-cp-tag">' + esc(p.tag) + '</span>' +
+      '<span class="bsp-btn bsp-btn-sm">' + esc(p.btn) + ' →</span></span></a>';
+  }
+  function engancharProd(raiz) {
+    var cards = raiz.querySelectorAll('.bsp-card-prod');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].addEventListener('click', function () { avisarClic(this.getAttribute('data-prod')); });
+    }
+  }
+
+  var LEGAL = '<p class="bsp-legal">Este programa propone hábitos generales de descanso, es orientativo y no reemplaza la consulta con un profesional de la salud. Si dormís mal de forma sostenida, consultá. Los suplementos dietarios no sustituyen una alimentación variada y equilibrada. <a href="' + URL_BASES + '">Bases y condiciones</a>.</p>';
+
+  /* ---------- Página del programa ---------- */
+  function paginaPrograma(raiz) {
+    /* Inscripción: el botón de ManyChat trae ?e=<email>&i=<interes>. Se registra una sola vez por navegador. */
+    var e = E_URL;
+    var interes = I_URL;
+    if (emailValido(e)) {
+      lsSet('email', e);
+      if (lsGet('inscripto') !== e) {
+        enviar({accion: 'inscripcion', programa: KEY, email: e,
+          interes: /^(dia|noche|ambos)$/.test(interes) ? interes : '',
+          origen: UTM})
+          .then(function (r) { if (r && r.ok) lsSet('inscripto', e); });
+      }
+    }
+
+    var ahora = ahoraReal();
+    var abierto = ahora >= new Date(c.cierreAbre) && ahora <= new Date(c.cierreHasta);
+    var aviso = abierto
+      ? '<div class="bsp-aviso">El chequeo final ya está abierto. <a href="' + URL_CIERRE + '">Hacelo acá →</a></div>'
+      : '<div class="bsp-aviso">' + esc(c.premio) + ' Abre ' + esc(c.cierreAbreTxt) + '.</div>';
+
+    var n = 0;
+    var sems = c.semanas.map(function (s) {
+      var dias = s.h.map(function (h) {
+        n++;
+        var hecho = lsGet('d' + n) === '1';
+        var hab = n === 21
+          ? '<a href="' + URL_CIERRE + '">' + esc(h[0]) + '</a>'
+          : esc(h[0]);
+        return '<label class="bsp-dia' + (hecho ? ' ok' : '') + '"><input type="checkbox" data-d="' + n + '"' + (hecho ? ' checked' : '') + '>' +
+          '<span class="bsp-box"></span><span><span class="bsp-dia-n">Día ' + n + '</span>' +
+          '<span class="bsp-dia-h">' + hab + '</span><span class="bsp-dia-p">' + esc(h[1]) + '</span></span></label>';
+      }).join('');
+      return '<div class="bsp-sem"><h2>' + esc(s.titulo) + '</h2><p class="bsp-sem-sub">' + esc(s.sub) + '</p>' + dias + '</div>';
+    }).join('');
+
+    var extras = [];
+    if (c.pdf) extras.push('<a href="' + esc(c.pdf) + '" target="_blank" rel="noopener">Descargá el PDF para la heladera →</a>');
+    extras.push('<a href="' + esc(c.blog || URL_BLOG) + '">' + esc(c.blogTxt) + ' →</a>');
+
+    raiz.innerHTML = '<div class="bsp-hero"><span class="bsp-eyebrow">' + esc(c.eyebrow) + '</span>' +
+      '<h1>' + esc(c.nombre) + '</h1><p class="bsp-lead">' + esc(c.bajada) + '</p>' +
+      '<div class="bsp-barra"><span style="width:0"></span></div><div class="bsp-cuenta"></div>' + aviso + '</div>' +
+      sems +
+      '<div class="bsp-extra">' + extras.join('<br>') + '</div>' +
+      '<div class="bsp-reco"><span class="bsp-tag">' + esc(c.prodTxt) + '</span>' + htmlProd(c.prodKey) + '</div>' + LEGAL;
+
+    function contar() {
+      var cajas = raiz.querySelectorAll('.bsp-dia input');
+      var k = 0;
+      for (var i = 0; i < cajas.length; i++) if (cajas[i].checked) k++;
+      raiz.querySelector('.bsp-barra span').style.width = Math.round(k / 21 * 100) + '%';
+      raiz.querySelector('.bsp-cuenta').textContent = k + ' de 21 días';
+    }
+    var cajas = raiz.querySelectorAll('.bsp-dia input');
+    for (var i = 0; i < cajas.length; i++) {
+      cajas[i].addEventListener('change', function () {
+        lsSet('d' + this.getAttribute('data-d'), this.checked ? '1' : '');
+        this.parentNode.className = 'bsp-dia' + (this.checked ? ' ok' : '');
+        contar();
+      });
+    }
+    contar();
+    engancharProd(raiz);
+  }
+
+  /* ---------- Chequeo final ---------- */
+  var MSG = {
+    email: 'Revisá tu email: parece que tiene un error.',
+    bases: 'Para participar tenés que aceptar las bases.',
+    respuestas: 'Falta responder alguna pregunta.',
+    no_abierto: 'El chequeo final todavía no se abrió.',
+    cerrado: 'El chequeo final ya cerró.'
+  };
+
+  function htmlForm() {
+    var pregs = c.preguntas.map(function (p, i) {
+      return '<div class="bsp-preg"><p>' + (i + 1) + '. ' + esc(p[0]) + '</p>' + p[1].map(function (op, j) {
+        return '<label class="bsp-op"><input type="radio" name="bsp-p' + i + '" value="' + j + '"><span class="bsp-box"></span><span>' + esc(op) + '</span></label>';
+      }).join('') + '</div>';
+    }).join('');
+    var p5 = '<div class="bsp-preg"><p>5. ¿Qué te gustaría seguir trabajando?</p>' +
+      [['dia', 'Arrancar el día'], ['noche', 'La noche'], ['ambos', 'Las dos cosas']].map(function (o) {
+        return '<label class="bsp-op"><input type="radio" name="bsp-p4" value="' + o[0] + '"><span class="bsp-box"></span><span>' + o[1] + '</span></label>';
+      }).join('') + '</div>';
+    return '<div class="bsp-card" id="bsp-form">' + pregs + p5 +
+      '<input class="bsp-email" type="email" placeholder="El mail con el que te inscribiste" aria-label="Tu email" autocomplete="email" value="' + esc(lsGet('email')) + '">' +
+      '<div class="bsp-hp"><label>No completar este campo<input type="text" class="bsp-hpi" tabindex="-1" autocomplete="off"></label></div>' +
+      '<label class="bsp-acepta"><input type="checkbox" class="bsp-ok"><span class="bsp-box"></span><span>Acepto las <a href="' + URL_BASES + '" target="_blank" rel="noopener">bases y condiciones</a> de ' + esc(c.nombre) + ' y la suscripción al newsletter de BríoSoma, del que me puedo dar de baja cuando quiera.</span></label>' +
+      '<button type="button" class="bsp-btn bsp-enviar">Ver mi resultado</button>' +
+      '<p class="bsp-err" role="alert"></p></div>';
+  }
+
+  function htmlResultado(resp, puntos, interes) {
+    var total = puntos[0] + puntos[1] + puntos[2] + puntos[3];
+    var r = c.res[total <= 3 ? 0 : (total <= 6 ? 1 : 2)];
+    var idx = [];
+    [1, 2, 3].forEach(function (pi) {
+      if (puntos[pi] <= 1) c.recoPorPregunta[pi].forEach(function (d) { if (idx.indexOf(d) < 0) idx.push(d); });
+    });
+    if (!idx.length) idx = [1, 15, 8];
+    var todos = [];
+    c.semanas.forEach(function (s) { s.h.forEach(function (h) { todos.push(h[0]); }); });
+    var tips = idx.slice(0, 3).map(function (d) { return '<li>' + esc(todos[d - 1]) + '</li>'; }).join('');
+    var cont = resp && resp.ok
+      ? '<strong>Listo, tu chequeo quedó registrado.</strong> Si estás entre los tres primeros, te escribimos por mail para coordinar el envío. ' + esc(c.siguiente) +
+        (resp.repetido ? '<br><span style="opacity:.85">Ya tenías un chequeo final registrado con este mail: vale el primero.</span>' : '')
+      : '<strong>No pudimos registrar tu chequeo.</strong> Tu resultado ya lo ves, pero para participar volvé a intentarlo en unos minutos. ' +
+        '<button type="button" class="bsp-btn bsp-btn-sm bsp-reintentar" style="margin-top:8px">Reintentar</button>';
+    var prodKey = interes === 'dia' ? 'focus' : (interes === 'ambos' ? 'protocolo' : 'noctis');
+    return '<div id="bsp-resultado"><div class="bsp-r"><span class="bsp-tag">Tu resultado</span>' +
+      '<h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p>' +
+      '<ul class="bsp-tips">' + tips + '</ul>' +
+      '<div class="bsp-cont">' + cont + '</div></div>' +
+      '<div class="bsp-reco" style="margin:22px 0 0"><span class="bsp-tag">Para acompañar tus hábitos</span>' + htmlProd(prodKey) + '</div></div>';
+  }
+
+  function paginaCierre(raiz) {
+    var ahora = ahoraReal();
+    var cuerpo;
+    if (ahora < new Date(c.cierreAbre)) {
+      cuerpo = '<div class="bsp-card bsp-espera"><p>El chequeo final se abre <strong>' + esc(c.cierreAbreTxt) + '</strong>.</p><p>' + esc(c.premio) + '</p>' +
+        '<a class="bsp-btn" href="' + URL_PROG + '">Volver al programa</a></div>';
+    } else if (ahora > new Date(c.cierreHasta)) {
+      cuerpo = '<div class="bsp-card bsp-espera"><p>El chequeo final de ' + esc(c.nombre) + ' ya cerró. Gracias por participar.</p></div>';
+    } else {
+      cuerpo = htmlForm();
+    }
+    raiz.innerHTML = '<div class="bsp-hero"><span class="bsp-eyebrow">' + esc(c.nombre) + ' · Chequeo final · 1 minuto</span>' +
+      '<h1>¿Qué te dejaron estas 21 noches?</h1><p class="bsp-lead">Cinco preguntas para ver qué hábitos te quedaron y en cuál conviene seguir.</p>' + cuerpo + '</div>' + LEGAL;
+
+    var form = raiz.querySelector('#bsp-form');
+    if (!form) return;
+    var btn = form.querySelector('.bsp-enviar');
+    var err = form.querySelector('.bsp-err');
+
+    function mostrar(resp, datos, puntos, interes) {
+      var box = document.createElement('div');
+      box.innerHTML = htmlResultado(resp, puntos, interes);
+      var res = box.firstChild;
+      var viejo = raiz.querySelector('#bsp-form') || raiz.querySelector('#bsp-resultado');
+      viejo.parentNode.replaceChild(res, viejo);
+      engancharProd(res);
+      var re = res.querySelector('.bsp-reintentar');
+      if (re) re.addEventListener('click', function () {
+        re.disabled = true; re.textContent = 'Registrando…';
+        enviar(datos).then(function (r2) { mostrar(r2, datos, puntos, interes); });
+      });
+      res.scrollIntoView && res.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }
+
+    btn.addEventListener('click', function () {
+      err.textContent = '';
+      var puntos = [], interes = '';
+      for (var i = 0; i < 4; i++) {
+        var sel = form.querySelector('input[name="bsp-p' + i + '"]:checked');
+        if (!sel) { err.textContent = MSG.respuestas; return; }
+        puntos.push(Number(sel.value));
+      }
+      var s5 = form.querySelector('input[name="bsp-p4"]:checked');
+      if (!s5) { err.textContent = MSG.respuestas; return; }
+      interes = s5.value;
+      var email = form.querySelector('.bsp-email').value.trim().toLowerCase();
+      if (!emailValido(email)) { err.textContent = MSG.email; return; }
+      if (!form.querySelector('.bsp-ok').checked) { err.textContent = MSG.bases; return; }
+      var datos = {accion: 'cierre', programa: KEY, email: email, respuestas: puntos, interes: interes,
+        acepta: true, hp: form.querySelector('.bsp-hpi').value};
+      btn.disabled = true; btn.textContent = 'Registrando…';
+      enviar(datos).then(function (resp) {
+        if (resp && !resp.ok && MSG[resp.error]) {
+          err.textContent = MSG[resp.error];
+          btn.disabled = false; btn.textContent = 'Ver mi resultado';
+          return;
+        }
+        lsSet('email', email);
+        mostrar(resp, datos, puntos, interes);
+      });
+    });
+  }
+
+  function run() {
+    var viejo = document.querySelector('.bsp');
+    if (!viejo && PRUEBA) {
+      var slot = document.getElementById('bs-native-slot');
+      if (slot) { slot.innerHTML = ''; viejo = document.createElement('div'); viejo.className = 'bsp'; slot.appendChild(viejo); }
+    }
+    if (!viejo || document.getElementById('bsp-css')) return;
+    var st = document.createElement('style'); st.id = 'bsp-css'; st.textContent = CSS; document.head.appendChild(st);
+    var col = viejo.parentElement;
+    if (col && /col-md-8/.test(col.className)) col.className = col.className.replace('col-md-8', 'col-12');
+    var hs = document.querySelectorAll('h1');
+    for (var i = 0; i < hs.length; i++) { if (!hs[i].closest('.bsp')) hs[i].classList.add('bsp-titulo-tema'); }
+    var nuevo = document.createElement('div');
+    nuevo.className = 'bsp';
+    viejo.parentNode.replaceChild(nuevo, viejo);
+    if (ES_CIERRE) paginaCierre(nuevo); else paginaPrograma(nuevo);
+    if (PRUEBA) {
+      var av = document.createElement('p'); av.className = 'bsp-prueba';
+      av.textContent = 'Modo prueba: no se envía ningún dato. Fecha simulada: ' + ahoraReal().toLocaleString('es-AR', {timeZone: 'America/Argentina/Buenos_Aires'}) + '.';
+      nuevo.insertBefore(av, nuevo.firstChild);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
 (function(){function go(){try{BS.clarity();BS.start();}catch(e){document.documentElement.classList.add("bs-native");if(window.console)console.error("[BríoSoma]",e);}}if(document.readyState!=="loading"||document.getElementById("bs-root"))go();else document.addEventListener("DOMContentLoaded",go);document.addEventListener("DOMContentLoaded",function(){try{BS.refresh();}catch(e){}});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)BS.track("contact",{origen:"whatsapp"});},true);})();
