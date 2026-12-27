@@ -161,6 +161,16 @@
 (function () {
   'use strict';
   var BS = window.BS;
+  /* 21 noches: ocultar los links a /programa-… y /bases-21-… que Tiendanube pueda agregar al menú o al pie
+     (nativos o propios). Solo dentro de encabezado, pie y menús: un link en una nota del blog no se toca. */
+  try {
+    if (!document.getElementById('bsp-oculta-menu')) {
+      var oc = document.createElement('style');
+      oc.id = 'bsp-oculta-menu';
+      oc.textContent = 'header li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),header a[href*="/programa-"],header a[href*="/bases-21-"],footer li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),footer a[href*="/programa-"],footer a[href*="/bases-21-"],nav li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),nav a[href*="/programa-"],nav a[href*="/bases-21-"],[class*="menu"] li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),[class*="menu"] a[href*="/programa-"],[class*="menu"] a[href*="/bases-21-"],[class*="footer"] li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),[class*="footer"] a[href*="/programa-"],[class*="footer"] a[href*="/bases-21-"]{display:none!important}';
+      (document.head || document.documentElement).appendChild(oc);
+    }
+  } catch (e) {}
   var WA = '5491121686310';
   BS.WA = WA;
   BS.IDS = {

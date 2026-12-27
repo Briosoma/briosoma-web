@@ -161,6 +161,16 @@
 (function () {
   'use strict';
   var BS = window.BS;
+  /* 21 noches: ocultar los links a /programa-… y /bases-21-… que Tiendanube pueda agregar al menú o al pie
+     (nativos o propios). Solo dentro de encabezado, pie y menús: un link en una nota del blog no se toca. */
+  try {
+    if (!document.getElementById('bsp-oculta-menu')) {
+      var oc = document.createElement('style');
+      oc.id = 'bsp-oculta-menu';
+      oc.textContent = 'header li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),header a[href*="/programa-"],header a[href*="/bases-21-"],footer li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),footer a[href*="/programa-"],footer a[href*="/bases-21-"],nav li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),nav a[href*="/programa-"],nav a[href*="/bases-21-"],[class*="menu"] li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),[class*="menu"] a[href*="/programa-"],[class*="menu"] a[href*="/bases-21-"],[class*="footer"] li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]),[class*="footer"] a[href*="/programa-"],[class*="footer"] a[href*="/bases-21-"]{display:none!important}';
+      (document.head || document.documentElement).appendChild(oc);
+    }
+  } catch (e) {}
   var WA = '5491121686310';
   BS.WA = WA;
   BS.IDS = {
@@ -5138,9 +5148,9 @@ return Component; } });
    la página oculta cae en el marco genérico (encabezado y pie nuevos) y este script dibuja el programa.
    ENDPOINT: aplicación web "Programas 21 días 2027" (Apps Script de la cuenta de BríoSoma).
 
-   MODO PRUEBA: agregá ?bsp_prueba=1 a la URL (queda activo en esa pestaña). No manda nada al servidor,
+   MODO PRUEBA: agregá ?bsp_prueba=1 a la URL (vale solo con el parámetro en el link; no se guarda). No manda nada al servidor,
    dibuja el programa aunque la página siga oculta y muestra un aviso arriba. ?bsp_ahora=2027-01-28T10:00
-   simula otra fecha y hora (solo en modo prueba). ?bsp_prueba=0 lo apaga. */
+   simula otra fecha y hora (solo en modo prueba). Sin el parámetro, todo funciona normal. */
 (function () {
   /* ===== FECHAS: cambiar solo acá (hora Argentina). Tienen que coincidir con PROGRAMAS en Code-programas.gs,
      porque el servidor es el que valida la inscripción y el cierre. ===== */
@@ -5153,14 +5163,7 @@ return Component; } });
   };
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw7tFxyEnuH75ROahfP1KPt0Jeq2XixcNJKTdfrnXZiIZGM-tGFzYPjnGu1oa7i29ecuQ/exec';
 
-  /* En toda la tienda: ocultar los links que Tiendanube agrega solo al menú y al pie */
-  var oc = document.createElement('style');
-  oc.id = 'bsp-oculta-menu';
-  oc.textContent =
-    'li:has(> a[href*="/programa-"],> a[href*="/bases-21-"]):not(.bsp li){display:none!important}' +
-    'a.nav-list-link[href*="/programa-"],a.nav-list-link[href*="/bases-21-"],' +
-    'a.footer-menu-link[href*="/programa-"],a.footer-menu-link[href*="/bases-21-"]{display:none!important}';
-  (document.head || document.documentElement).appendChild(oc);
+  /* El estilo que oculta los links del menú y del pie ahora está en app.js (todas las páginas). */
 
   var mb = location.pathname.match(/^\/bases-21-(noches|mananas|ritmo)\/?$/);
   var m = location.pathname.match(/^\/programa-(noches|mananas|ritmo)(-cierre)?\/?$/);
@@ -5168,15 +5171,13 @@ return Component; } });
 
   /* Modo prueba (ver arriba) */
   var QS = new URLSearchParams(location.search);
-  var PRUEBA = false;
-  try {
-    if (QS.get('bsp_prueba') === '1') sessionStorage.setItem('bsp_prueba', '1');
-    if (QS.get('bsp_prueba') === '0') sessionStorage.removeItem('bsp_prueba');
-    if (QS.get('bsp_ahora')) sessionStorage.setItem('bsp_ahora', QS.get('bsp_ahora'));
-    PRUEBA = sessionStorage.getItem('bsp_prueba') === '1';
-  } catch (e) { PRUEBA = QS.get('bsp_prueba') === '1'; }
+  /* Depende solo del link: no se guarda en el navegador. Los links entre el programa, el chequeo final y las
+     bases llevan el parámetro mientras dure la prueba. (Se borra lo que guardaba la versión anterior.) */
+  var PRUEBA = QS.get('bsp_prueba') === '1';
+  var AHORA_PRUEBA = PRUEBA ? (QS.get('bsp_ahora') || '') : '';
+  try { sessionStorage.removeItem('bsp_prueba'); sessionStorage.removeItem('bsp_ahora'); } catch (e) {}
   function ahoraReal() {
-    if (PRUEBA) { try { var a = sessionStorage.getItem('bsp_ahora'); if (a) { var d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(a) ? a : a + '-03:00'); if (!isNaN(d)) return d; } } catch (e) {} }
+    if (PRUEBA) { try { var a = AHORA_PRUEBA; if (a) { var d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(a) ? a : a + '-03:00'); if (!isNaN(d)) return d; } } catch (e) {} }
     return new Date();
   }
 
@@ -5312,6 +5313,10 @@ return Component; } });
   var URL_BASES = '/bases-21-' + KEY + '/';
   var URL_PROG = '/programa-' + KEY + '/';
   var URL_CIERRE = '/programa-' + KEY + '-cierre/';
+  if (PRUEBA) { /* modo prueba: los links de ida y vuelta lo conservan, con la fecha simulada si la hay */
+    var SUF = '?bsp_prueba=1' + (AHORA_PRUEBA ? '&bsp_ahora=' + encodeURIComponent(AHORA_PRUEBA) : '');
+    URL_BASES += SUF; URL_PROG += SUF; URL_CIERRE += SUF;
+  }
   var LS = 'bsp_' + KEY + '_';
 
   var CSS = '.bsp{--bosque:#17382C;--salvia:#59725C;--salvia-cl:#8DA688;--terra:#A86344;--crema:#F8F7DE;--texto:#36454F;--indigo:#5E5A8B;--noche:#37644D;color:var(--texto);font-size:17px;line-height:1.6;max-width:680px;margin:0 auto;padding:0 0 40px}' +
@@ -5519,6 +5524,8 @@ return Component; } });
     var tips = idx.slice(0, 3).map(function (d) { return '<li>' + esc(todos[d - 1]) + '</li>'; }).join('');
     var cont = resp && resp.sinCodigo
       ? '<strong>Este chequeo no quedó registrado</strong> porque no entraste con el link de tu programa. Para participar por el premio, abrí el link que te mandamos por mensaje de Instagram o por mail y completalo de nuevo. ' + esc(c.siguiente)
+      : resp && resp.prueba
+      ? '<strong>Modo prueba: este chequeo no se registra.</strong> No se mandó ningún dato y no participa por el premio. ' + esc(c.siguiente)
       : resp && resp.ok
       ? '<strong>Listo, tu chequeo quedó registrado.</strong> El premio es para los tres primeros, ' + COND_PREMIO + ': si te toca, te escribimos por mail para coordinar el envío. ' + esc(c.siguiente)
       : '<strong>No pudimos registrar tu chequeo.</strong> Tu resultado ya lo ves, pero para participar volvé a intentarlo en unos minutos. ' +
