@@ -5249,7 +5249,7 @@ return Component; } });
       eyebrow: 'Programa gratis · 21 días',
       bajada: 'En vacaciones, sin alarma, el reloj interno se corre un poco cada día. Este programa lo vuelve a poner en hora con un hábito por día. Si un día se te pasa, retomá al siguiente: no se pierde nada.',
       premio: 'Los tres primeros en completar el chequeo final, ' + COND_PREMIO + ', se llevan un NOCTIS.',
-      pdf: '', blog: 'https://www.briosoma.com.ar/blog/posts/cronotipo-vacaciones-reloj-interno-41bc11dca7d9', blogTxt: 'Leé el artículo sobre cronotipo y vacaciones',
+      pdf: 'https://cdn.jsdelivr.net/gh/Briosoma/briosoma-web@b76def850a536e15356ae69fa14c66043a6e6951/a/21-noches-de-verano.pdf', blog: 'https://www.briosoma.com.ar/blog/posts/cronotipo-vacaciones-reloj-interno-41bc11dca7d9', blogTxt: 'Leé el artículo sobre cronotipo y vacaciones',
       prodTxt: 'Para tus noches de todos los días',
       prodKey: 'noctis',
       siguiente: 'El {siguiente} arranca 21 mañanas, para empezar el día sin depender del café.',
